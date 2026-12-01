@@ -55,16 +55,16 @@ in `package.json` lists the packages trusted to run install scripts (esbuild, wo
 ```
 src/
 ├─ components/
-│  ├─ primitives/   Container, Grid, Stack, Section, Heading, Eyebrow, Prose, Rule, Button, Picture   (Phase 3)
-│  ├─ layout/       SiteHeader, SiteFooter, SkipLink
-│  ├─ sections/     Hero, PracticeList, FeaturedWork, CredentialStrip, DivisionPanel, CTA, Timeline (Phase 3–4)
+│  ├─ primitives/   Container, Section, Eyebrow, Heading, Prose, Button, Picture
+│  ├─ layout/       SiteHeader (disclosure menu), SiteFooter, SkipLink, Wordmark
+│  ├─ sections/     PageHeader; Hero, PracticeList, FeaturedWork, CredentialList, DivisionPanel, CTA (Phase 4)
 │  ├─ case-study/   CaseMeta, OutcomeList, Gallery, PullQuote, MediaEmbed                            (Phase 5)
 │  └─ forms/        ContactForm                                                                     (Phase 6)
 ├─ config/site.ts   identity, navigation, social links, SEO defaults, indexable flag
 ├─ content/         collections (see CONTENT_MODEL.md)
-├─ content.config.ts  collection schemas (Phase 3)
-├─ layouts/         BaseLayout (head/SEO/landmarks); PageLayout and CaseStudyLayout later
-├─ lib/             pure, unit-tested helpers (seo.ts; schema-org.ts and validation.ts later)
+├─ content.config.ts  collection registration (schemas in content/schemas.ts)
+├─ layouts/         BaseLayout (head/SEO/landmarks), PageLayout; CaseStudyLayout in Phase 5
+├─ lib/             pure, unit-tested helpers (seo.ts, content.ts; schema-org.ts and validation.ts later)
 ├─ pages/           routes; api/contact.ts in Phase 6
 └─ styles/          tokens.css, global.css (fonts.css once fonts are chosen)
 ```

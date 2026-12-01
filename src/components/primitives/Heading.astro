@@ -1,0 +1,25 @@
+---
+/**
+ * Display-serif heading. `level` sets semantics, `size` sets appearance,
+ * so the outline stays correct regardless of visual scale.
+ */
+interface Props {
+  level: 1 | 2 | 3 | 4;
+  size?: 'display' | '2xl' | 'xl' | 'lg';
+  id?: string;
+  class?: string;
+}
+
+const { level, size = 'xl', id, class: className } = Astro.props;
+const Tag = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4';
+const sizes = {
+  display: 'text-display',
+  '2xl': 'text-2xl',
+  xl: 'text-xl',
+  lg: 'text-lg',
+} as const;
+---
+
+<Tag id={id} class:list={['font-display', sizes[size], className]}>
+  <slot />
+</Tag>

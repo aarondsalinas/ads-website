@@ -99,21 +99,27 @@ Headings use weight 400, `--tracking-display` (−0.02em) and balanced wrapping.
 Components are layered as primitives → layout → sections → page. They take typed props,
 use tokens only and carry no copy.
 
-| Layer      | Components                                                                                                 | Status     |
-| ---------- | ---------------------------------------------------------------------------------------------------------- | ---------- |
-| Layout     | `SkipLink`, `Wordmark`, `SiteHeader`, `SiteFooter`                                                         | Phase 2 ✓  |
-| Primitives | `Container`, `Grid`, `Stack`, `Section`, `Heading`, `Eyebrow`, `Prose`, `Rule`, `Button`, `Picture`        | Phase 3    |
-| Sections   | `Hero`, `PracticeList`, `FeaturedWork`, `CredentialList`, `DivisionPanel`, `CTA` (agave field), `Timeline` | Phases 3–4 |
-| Case study | `CaseMeta`, `OutcomeList` (adobe field), `Gallery`, `PullQuote`, `MediaEmbed`                              | Phase 5    |
-| Forms      | `ContactForm`                                                                                              | Phase 6    |
-| Temporary  | `PagePlaceholder`: delete it as real pages land                                                            |            |
+| Layer      | Components                                                                                                          | Status         |
+| ---------- | ------------------------------------------------------------------------------------------------------------------- | -------------- |
+| Layout     | `SkipLink`, `Wordmark`, `SiteHeader` (disclosure menu), `SiteFooter`                                                | Done (Phase 3) |
+| Primitives | `Container`, `Section` (index + label, paper/adobe/agave field), `Eyebrow`, `Heading`, `Prose`, `Button`, `Picture` | Done (Phase 3) |
+| Sections   | `PageHeader` (done); `Hero`, `PracticeList`, `FeaturedWork`, `CredentialList`, `DivisionPanel`, `CTA` (agave field) | Phase 4        |
+| Case study | `CaseMeta`, `OutcomeList` (adobe field), `Gallery`, `PullQuote`, `MediaEmbed`                                       | Phase 5        |
+| Forms      | `ContactForm`                                                                                                       | Phase 6        |
+| Temporary  | `PagePlaceholder`: delete it as real pages land                                                                     |                |
 
-**Mobile navigation (Phase 3):**
+**Mobile navigation (built in Phase 3, `SiteHeader.astro`):**
 
 - A disclosure button labeled "Menu" / "Close" with `aria-expanded`.
 - The open panel lists the items in Newsreader at about 34px, each with a mono index.
 - The panel ends with an agave CTA block and the résumé link.
 - It works without JavaScript by falling back to the wrapped navigation.
+- Escape closes the menu and returns focus to the button. Choosing a link, or widening the
+  viewport past `md`, also closes it. Page scroll is locked while the menu is open.
+
+**No `Grid`, `Stack` or `Rule` primitives.** Tailwind's flex, grid and border utilities
+already express these. Wrapping them in components would add API surface without adding
+consistency, which is the premature abstraction CLAUDE.md warns against.
 
 ## 7. Accessibility baseline (WCAG 2.2 AA)
 

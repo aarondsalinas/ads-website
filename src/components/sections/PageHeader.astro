@@ -1,0 +1,23 @@
+---
+/** Opening block for interior pages: eyebrow, h1 and optional lede. */
+import Container from '@/components/primitives/Container.astro';
+import Eyebrow from '@/components/primitives/Eyebrow.astro';
+import Heading from '@/components/primitives/Heading.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+}
+
+const { eyebrow, title, lede } = Astro.props;
+---
+
+<Container class="pt-(--spacing-section) pb-12">
+  {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+  <Heading level={1} size="display" class="mt-6 max-w-[18ch]">
+    {title}
+  </Heading>
+  {lede && <p class="mt-8 max-w-(--container-prose) text-lg">{lede}</p>}
+  <slot />
+</Container>

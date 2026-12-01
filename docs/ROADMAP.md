@@ -1,14 +1,14 @@
 # Roadmap
 
-_Last updated: 2026-12-01. Current phase: **3 (Core system), next.**_
+_Last updated: 2026-12-01. Current phase: **4 (Pages), next.**_
 
 | Phase                   | Deliverable                                                                                                   | Gate                                         | Status            |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ----------------- |
 | **0. Planning**         | Requirements, stack evaluation, IA, brand directions, roadmap                                                 | Aaron's approval                             | ✅ Done           |
 | **1. Foundation**       | Astro scaffold, tooling, CI, docs, provisional tokens, `BaseLayout`/SEO, route skeleton                       | Clean build, green checks                    | ✅ Done (`0.1.0`) |
 | **2. Design direction** | Direction board (A, B, C × home hero, case study, mobile nav), then lock palette, type and wordmark           | **Aaron's design approval**                  | ✅ Done (`0.2.0`) |
-| **3. Core system**      | Primitives, final header and footer, responsive disclosure nav, page layouts, content collections and schemas | Accessibility and responsive review          | Next              |
-| **4. Pages**            | Home, About, Consulting, Studio, Education, Contact with real copy                                            | Content review                               |                   |
+| **3. Core system**      | Primitives, final header and footer, responsive disclosure nav, page layouts, content collections and schemas | Accessibility and responsive review          | ✅ Done (`0.3.0`) |
+| **4. Pages**            | Home, About, Consulting, Studio, Education, Contact with real copy                                            | Content review                               | Next              |
 | **5. Work**             | Case study template, Buena Vida Fest, REACH, `/work` index                                                    | Facts review                                 |                   |
 | **6. Contact**          | Turnstile + `/api/contact` + Email Routing, preview-tested                                                    | Approval before any Cloudflare configuration |                   |
 | **7. Launch prep**      | OG images, JSON-LD, security headers, Web Analytics, Lighthouse and axe audits, legacy-link redirects         | **Approval to deploy and change DNS**        |                   |

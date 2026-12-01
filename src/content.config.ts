@@ -1,0 +1,22 @@
+import { defineCollection } from 'astro:content';
+import { file, glob } from 'astro/loaders';
+import { caseStudySchema, credentialSchema, practiceSchema } from '@/content/schemas';
+
+const caseStudies = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/case-studies' }),
+  schema: ({ image }) => caseStudySchema(image),
+});
+
+const practices = defineCollection({
+  loader: file('src/content/data/practices.yaml'),
+  schema: practiceSchema,
+});
+
+const credentials = defineCollection({
+  loader: file('src/content/data/credentials.yaml'),
+  schema: credentialSchema,
+});
+
+// `testimonials` (schema: testimonialSchema) is registered once the first real,
+// attributed quote with permission exists; an empty collection only adds noise.
+export const collections = { caseStudies, practices, credentials };

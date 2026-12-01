@@ -1,0 +1,56 @@
+---
+/**
+ * Page section. Optional numbered label renders as the section's h2 in the
+ * mono eyebrow style ("01 — Practice"), opened by an ink rule. `field` sets
+ * the full-bleed ground: paper (default), adobe or agave (use sparingly).
+ */
+import Container from './Container.astro';
+
+interface Props {
+  /** Section label, used as the accessible heading. */
+  label?: string;
+  /** Index shown before the label, e.g. "01". */
+  index?: string;
+  field?: 'paper' | 'adobe' | 'agave';
+  /** Draw the ink rule above the label (default true on paper). */
+  rule?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const {
+  label,
+  index,
+  field = 'paper',
+  rule = field === 'paper',
+  id,
+  class: className,
+} = Astro.props;
+const headingId = label
+  ? `${id ?? label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-heading`
+  : undefined;
+const fields = {
+  paper: 'bg-paper text-ink',
+  adobe: 'bg-adobe text-ink',
+  agave: 'bg-agave text-paper',
+} as const;
+---
+
+<section id={id} aria-labelledby={headingId} class:list={[fields[field], className]}>
+  <Container class="py-(--spacing-section)">
+    {label && (
+      <h2
+        id={headingId}
+        class:list={[
+          'eyebrow mb-10 pt-4',
+          rule && 'border-t border-ink',
+          field === 'agave' && 'text-paper',
+        ]}
+      >
+        {index && <span>{index} — </span>}
+        {label}
+      </h2>
+    )}
+    <slot />
+  </Container>
+</section>

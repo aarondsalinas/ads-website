@@ -1,0 +1,49 @@
+---
+/** Typographic styles for rendered Markdown/MDX at the reading measure. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['prose-site max-w-(--container-prose)', className]}>
+  <slot />
+</div>
+
+<style>
+  .prose-site {
+    font-size: var(--text-lg);
+    line-height: 1.65;
+  }
+  .prose-site :global(> * + *) {
+    margin-top: 1.25em;
+  }
+  .prose-site :global(h2) {
+    margin-top: 2.5em;
+    font-size: var(--text-xl);
+  }
+  .prose-site :global(h3) {
+    margin-top: 2em;
+    font-size: var(--text-lg);
+  }
+  .prose-site :global(a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+  .prose-site :global(ul),
+  .prose-site :global(ol) {
+    padding-left: 1.25em;
+  }
+  .prose-site :global(ul) {
+    list-style: disc;
+  }
+  .prose-site :global(ol) {
+    list-style: decimal;
+  }
+  .prose-site :global(blockquote) {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--text-xl);
+    line-height: 1.25;
+  }
+</style>

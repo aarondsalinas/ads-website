@@ -14,7 +14,7 @@ interface Props {
 
 const { href = '/', class: className } = Astro.props;
 const classes = [
-  'font-display text-xl leading-none tracking-(--tracking-display) no-underline',
+  'font-display text-lg md:text-xl leading-none tracking-(--tracking-display) no-underline',
   className,
 ]
   .filter(Boolean)

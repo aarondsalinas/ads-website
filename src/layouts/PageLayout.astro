@@ -1,0 +1,23 @@
+---
+/** Standard interior page: base document plus a PageHeader. */
+import PageHeader from '@/components/sections/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  /** `<title>` and h1, unless `heading` overrides the h1. */
+  title: string;
+  heading?: string;
+  description?: string;
+  eyebrow?: string;
+  lede?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, heading, description, eyebrow, lede, image, noindex } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} image={image} noindex={noindex}>
+  <PageHeader eyebrow={eyebrow} title={heading ?? title} lede={lede} />
+  <slot />
+</BaseLayout>

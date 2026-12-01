@@ -1,0 +1,30 @@
+---
+/**
+ * Link styled as an action. Every button-like element on this static site
+ * navigates, so it is always an `<a>`; use a real `<button>` for in-page actions.
+ */
+interface Props {
+  href: string;
+  /** `primary` ink on paper/adobe · `inverse` paper on agave/ink · `link` oxide text. */
+  variant?: 'primary' | 'inverse' | 'link';
+  class?: string;
+}
+
+const { href, variant = 'primary', class: className } = Astro.props;
+const variants = {
+  primary: 'inline-flex min-h-12 items-center bg-ink px-6 text-paper no-underline hover:bg-accent',
+  inverse: 'inline-flex min-h-12 items-center bg-paper px-6 text-ink no-underline hover:bg-adobe',
+  link: 'text-accent underline hover:text-ink',
+} as const;
+---
+
+<a
+  href={href}
+  class:list={[
+    'transition-colors duration-(--duration-base) ease-(--ease-standard)',
+    variants[variant],
+    className,
+  ]}
+>
+  <slot />
+</a>

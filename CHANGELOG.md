@@ -7,6 +7,27 @@ the public launch will be `1.0.0`.
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-01
+
+### Added
+
+- Content collections with Zod schemas in `src/content/schemas.ts`: `caseStudies` (MDX),
+  `practices` and `credentials` (YAML), and a testimonial schema that requires permission.
+- Seed content: the three practices, credentials (employer not named, TODOs for unknown
+  facts) and a draft Buena Vida Fest case study skeleton.
+- Primitives: `Container`, `Section` (indexed label, paper/adobe/agave fields), `Eyebrow`,
+  `Heading`, `Prose`, `Button`, `Picture` (AVIF/WebP via astro:assets, labeled placeholder
+  frame when there's no photo).
+- `PageHeader` and `PageLayout`.
+- Mobile disclosure menu in `SiteHeader`: progressively enhanced, Escape closes it and
+  returns focus, scroll locks while open, agave CTA block, résumé link.
+- Content helpers `byOrder` and `isVisible`; unit tests for schemas and helpers; e2e tests
+  for desktop nav, the mobile menu (including axe on the open menu) and the no-JS fallback.
+
+### Changed
+
+- Wordmark steps down one size below the `md` breakpoint.
+
 ## [0.2.0] — 2026-12-01
 
 ### Added

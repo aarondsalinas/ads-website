@@ -1,0 +1,27 @@
+# The three consulting practices (docs/PRODUCT_REQUIREMENTS.md §2).
+- id: technology-data
+  order: 1
+  title: Technology & Data
+  summary: Data architecture, digital transformation, AI and automation.
+  capabilities:
+    - Data architecture
+    - Digital transformation
+    - Artificial intelligence and automation
+
+- id: strategy-programs
+  order: 2
+  title: Strategy & Programs
+  summary: Organizational strategy, program development, strategic partnerships.
+  capabilities:
+    - Business and organizational strategy
+    - Program development
+    - Strategic partnerships
+
+- id: culture-experience
+  order: 3
+  title: Culture & Experience
+  summary: Festival and event development, creative direction, cultural strategy.
+  capabilities:
+    - Event and festival development
+    - Cultural and experiential strategy
+    - Creative direction and digital strategy

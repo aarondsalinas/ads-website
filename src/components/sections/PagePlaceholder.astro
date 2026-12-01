@@ -3,6 +3,8 @@
  * Temporary scaffold for routes whose content is not yet written. Remove each
  * usage as the real page is built (Phases 4–5).
  */
+import PageHeader from '@/components/sections/PageHeader.astro';
+
 interface Props {
   eyebrow?: string;
   heading: string;
@@ -12,9 +14,6 @@ interface Props {
 const { eyebrow, heading, intent } = Astro.props;
 ---
 
-<section class="mx-auto max-w-(--container-page) px-(--spacing-gutter) py-(--spacing-section)">
-  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <h1 class="mt-6 text-display">{heading}</h1>
-  <p class="mt-8 max-w-(--container-prose) text-lg text-ink-muted">{intent}</p>
+<PageHeader eyebrow={eyebrow} title={heading} lede={intent}>
   <slot />
-</section>
+</PageHeader>

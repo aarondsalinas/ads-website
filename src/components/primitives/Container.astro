@@ -1,0 +1,18 @@
+---
+/** Page-width wrapper with the fluid side gutter. */
+import type { HTMLTag } from 'astro/types';
+
+interface Props {
+  as?: HTMLTag;
+  /** `prose` narrows to the reading measure. */
+  width?: 'page' | 'prose';
+  class?: string;
+}
+
+const { as: Tag = 'div', width = 'page', class: className } = Astro.props;
+const max = width === 'prose' ? 'max-w-(--container-prose)' : 'max-w-(--container-page)';
+---
+
+<Tag class:list={['mx-auto w-full px-(--spacing-gutter)', max, className]}>
+  <slot />
+</Tag>
