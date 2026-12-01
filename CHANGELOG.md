@@ -7,6 +7,14 @@ the public launch will be `1.0.0`.
 
 ## [Unreleased]
 
+### Added
+
+- Dependabot for GitHub Actions (monthly).
+
+### Changed
+
+- CI actions updated to v7 (Node 24 runtime), resolving the Node 20 deprecation warning.
+
 ## [0.1.0] — 2026-12-01
 
 ### Added

@@ -119,7 +119,7 @@ endpoint.
 - **Astro 7 CLI daemon behavior:** `astro preview` and `astro dev` keep a lock file. A stray
   background server makes new ones exit immediately. Playwright passes `--ignore-lock`. Use
   `npx astro preview stop` to clean up.
-- **GitHub Actions versions** (`checkout@v4`, `setup-node@v4`, `upload-artifact@v4`) should be
-  checked and bumped once the repo has a remote.
+- **GitHub Actions versions** are pinned to major `v7` (Node 24 runtime). Dependabot
+  (`.github/dependabot.yml`) opens monthly PRs when newer versions are released.
 - **Media weight:** large media in git would bloat the repo and slow builds. Use R2 (from
   Phase 7) and a CI size check.

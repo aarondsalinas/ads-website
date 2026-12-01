@@ -1,0 +1,10 @@
+# Keeps GitHub Actions current (e.g. runtime deprecations). npm dependencies are
+# intentionally excluded; those are upgraded deliberately and reviewed.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
