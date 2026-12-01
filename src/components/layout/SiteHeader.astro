@@ -1,8 +1,9 @@
 ---
 /**
- * Phase 1 skeleton header. The responsive disclosure menu and final visual
- * treatment arrive in Phase 3 after the design direction is approved.
+ * Site header (A+C identity). The responsive disclosure menu arrives in
+ * Phase 3; until then the nav wraps on small screens.
  */
+import Wordmark from '@/components/layout/Wordmark.astro';
 import { site } from '@/config/site';
 
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -10,25 +11,23 @@ const isCurrent = (href: string) => current === href || current.startsWith(`${hr
 ---
 
 <header class="border-b border-rule">
-  <div class="mx-auto flex max-w-(--container-page) flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-(--spacing-gutter) py-5">
-    <a href="/" class="font-display text-lg no-underline">
-      {site.name}
-    </a>
+  <div class="mx-auto flex max-w-(--container-page) flex-wrap items-baseline justify-between gap-x-10 gap-y-3 px-(--spacing-gutter) py-6">
+    <Wordmark />
     <nav aria-label="Primary">
-      <ul class="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-sm">
+      <ul class="flex flex-wrap items-baseline gap-x-7 gap-y-2 text-sm">
         {site.nav.map((item) => (
           <li>
             <a
               href={item.href}
               aria-current={isCurrent(item.href) ? 'page' : undefined}
-              class="underline-offset-4 hover:underline aria-[current=page]:underline"
+              class="no-underline hover:underline aria-[current=page]:underline"
             >
               {item.label}
             </a>
           </li>
         ))}
         <li>
-          <a href={site.cta.href} class="text-accent underline underline-offset-4">
+          <a href={site.cta.href} class="text-accent underline">
             {site.cta.label}
           </a>
         </li>

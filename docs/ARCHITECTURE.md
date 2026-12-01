@@ -26,6 +26,7 @@ Markdown/MDX/YAML ──► Astro build (TS, Zod schemas, Tailwind, Sharp) ─�
 | Content   | Astro content collections, Markdown and MDX                                              | MDX only where components are embedded (case studies)                                        |
 | Hosting   | **Cloudflare Workers static assets** via `@astrojs/cloudflare`                           | See ADR-002                                                                                  |
 | Images    | `astro:assets` + Sharp at build time (`imageService: 'compile'`)                         | No Cloudflare Images binding or cost                                                         |
+| Fonts     | Fontsource packages (Newsreader, Inter Tight, IBM Plex Mono)                             | Self-hosted, OFL-1.1; no third-party font requests (ADR-012)                                 |
 | SEO       | `BaseLayout` + `src/lib/seo.ts`, `@astrojs/sitemap`, generated `robots.txt`              | JSON-LD in Phase 7                                                                           |
 | Quality   | ESLint 10 (flat config, typescript-eslint, eslint-plugin-astro), Prettier, `astro check` |                                                                                              |
 | Tests     | Vitest (pure library code), Playwright + `@axe-core/playwright` (routes, accessibility)  |                                                                                              |

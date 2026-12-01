@@ -1,0 +1,30 @@
+---
+/**
+ * Typographic wordmark (ADR-012): the name set in the display serif.
+ * Rendered as live text for accessibility and crispness; convert to outlined
+ * SVG paths only if it must appear where the web font isn't loaded.
+ */
+import { site } from '@/config/site';
+
+interface Props {
+  /** Link target; pass `null` to render without a link. */
+  href?: string | null;
+  class?: string;
+}
+
+const { href = '/', class: className } = Astro.props;
+const classes = [
+  'font-display text-xl leading-none tracking-(--tracking-display) no-underline',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{href ? (
+  <a href={href} class={classes}>
+    {site.name}
+  </a>
+) : (
+  <span class={classes}>{site.name}</span>
+)}

@@ -7,13 +7,25 @@ the public launch will be `1.0.0`.
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-01
+
 ### Added
 
+- Visual identity A+C (ADR-012): final design tokens, self-hosted Newsreader, Inter Tight
+  and IBM Plex Mono (Fontsource), `eyebrow` utility, `Wordmark` component, "ads" monogram
+  favicon, display-font preload and `theme-color`.
+- Direction board source for reference in `docs/design/a-plus-c/`.
 - Dependabot for GitHub Actions (monthly).
 
 ### Changed
 
+- Header, footer and placeholder pages restyled to the A+C identity.
+- `docs/DESIGN_SYSTEM.md` rewritten as the locked system.
 - CI actions updated to v7 (Node 24 runtime), resolving the Node 20 deprecation warning.
+
+### Removed
+
+- Default framework `favicon.ico`.
 
 ## [0.1.0] — 2026-12-01
 

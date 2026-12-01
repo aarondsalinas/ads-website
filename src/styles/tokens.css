@@ -1,41 +1,46 @@
 /*
  * Design tokens — single source of truth.
  *
- * STATUS: PROVISIONAL (Phase 1). Values are neutral placeholders leaning toward
- * direction "A + C accents". They will be replaced after the Phase 2 design
- * review and recorded in docs/DESIGN_SYSTEM.md and docs/DECISIONS.md.
+ * STATUS: LOCKED — direction "A+C" (ADR-012, docs/DESIGN_SYSTEM.md).
+ * Editorial structure (A), warm earth section fields (C), monospace metadata (B).
  *
  * Tailwind v4 reads `@theme` variables and generates utilities from them
- * (e.g. --color-ink → `text-ink`, `bg-ink`). Components should use these tokens,
+ * (e.g. --color-ink → `text-ink`, `bg-ink`). Components use these tokens,
  * never raw hex values.
  */
 @theme {
-  /* Color */
-  --color-paper: #f4efe6;
-  --color-paper-deep: #ebe4d6;
-  --color-ink: #1b1a17;
-  --color-ink-muted: #5a554c;
-  --color-rule: #d6cdbd;
-  --color-accent: #9c3d24;
+  /* Color — contrast ratios are for text on the noted ground (WCAG AA ≥ 4.5:1). */
+  --color-paper: #f4efe6; /* default ground */
+  --color-ink: #1b1a17; /* text · 15.2 on paper · 12.9 on adobe */
+  --color-ink-muted: #5a554c; /* secondary text · 6.5 on paper · 5.5 on adobe */
+  --color-rule: #d6cdbd; /* hairlines only — not for text */
+  --color-accent: #9c3d24; /* oxide · links, indices · 5.9 on paper · 5.0 on adobe */
+  --color-adobe: #e9dcc8; /* section field, photo frames */
+  --color-agave: #3f5a45; /* section field · paper text on it 6.6 */
 
-  /* Typography — system stacks until fonts are chosen and self-hosted. */
-  --font-display: ui-serif, Georgia, 'Times New Roman', serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Typography — self-hosted via Fontsource (src/styles/fonts.css). */
+  --font-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-sans:
+    'Inter Tight Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* Fluid type scale (min @ 360px → max @ 1440px) */
+  --text-meta: 0.75rem; /* mono eyebrows, indices, dates */
   --text-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
-  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --text-lg: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
-  --text-xl: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);
-  --text-2xl: clamp(2.25rem, 1.75rem + 2.2vw, 4rem);
-  --text-display: clamp(2.75rem, 1.9rem + 3.8vw, 6rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.1875rem);
+  --text-lg: clamp(1.25rem, 1.15rem + 0.45vw, 1.75rem);
+  --text-xl: clamp(1.75rem, 1.5rem + 1.1vw, 2.125rem);
+  --text-2xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --text-display: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+
+  /* Tracking */
+  --tracking-display: -0.02em;
 
   /* Layout */
   --container-page: 90rem;
-  --container-prose: 40rem;
-  --spacing-gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
-  --spacing-section: clamp(4rem, 3rem + 5vw, 9rem);
+  --container-prose: 42.5rem;
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3.5vw, 5rem);
+  --spacing-section: clamp(4rem, 3rem + 5vw, 7rem);
 
   /* Motion — restrained by default */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);

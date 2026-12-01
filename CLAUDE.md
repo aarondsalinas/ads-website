@@ -72,7 +72,8 @@ port 4321.
   a justification.
 - **Design tokens** live only in `src/styles/tokens.css` (Tailwind v4 `@theme`). Components use
   token utilities (`text-ink`, `bg-paper`, `px-(--spacing-gutter)`), never raw hex values or
-  one-off sizes.
+  one-off sizes. The identity is locked (A+C, ADR-012). Use the `eyebrow` utility for mono
+  metadata, and use the display serif for headings only. See `docs/DESIGN_SYSTEM.md`.
 - **Content lives in content collections** (`src/content/`, schemas in `src/content.config.ts`).
   Pages compose components and content. Long copy doesn't belong in `.astro` files.
   Site-wide identity, navigation and SEO defaults live in `src/config/site.ts`.

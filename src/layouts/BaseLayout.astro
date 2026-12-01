@@ -5,6 +5,7 @@ import SiteHeader from '@/components/layout/SiteHeader.astro';
 import SkipLink from '@/components/layout/SkipLink.astro';
 import { site } from '@/config/site';
 import { buildSeo } from '@/lib/seo';
+import displayFont from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
 
 interface Props {
   /** Page title; omit on the homepage to use the site name alone. */
@@ -28,8 +29,9 @@ const seo = buildSeo({ title, description, image, noindex, pathname: Astro.url.p
     <meta name="description" content={seo.description} />
     <meta name="robots" content={seo.robots} />
     <link rel="canonical" href={seo.canonical} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <meta name="theme-color" content="#f4efe6" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
 

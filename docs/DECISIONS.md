@@ -142,3 +142,22 @@ the technical stack can be named.
 **Consequences:** The repo can be public without disclosing affiliations that the website
 itself doesn't. Git history was consolidated into a single clean initial commit before the
 first push.
+
+## ADR-012: Visual identity, direction A+C
+
+**Date:** 2026-12-01 · **Status:** Accepted (Aaron's decision after the Phase 2 board)
+
+**Context:** Phase 2 compared three directions (A Editorial Monograph, B Studio Systems,
+C Border Modern) and an A+C synthesis. Each was shown across an identity sheet, the home
+page, a case study and mobile.
+
+**Decision:** A+C:
+
+- Newsreader (display), Inter Tight (text) and IBM Plex Mono (metadata).
+- A paper and ink base, adobe and agave section fields, and a single oxide accent.
+- A typographic wordmark and an "ads" monogram.
+- Fonts are self-hosted through Fontsource (OFL-1.1).
+
+**Consequences:** The tokens in `src/styles/tokens.css` are now final. Three type families
+need discipline: monospace is for metadata only. Photography quality matters a great deal,
+so photos are a launch dependency.
