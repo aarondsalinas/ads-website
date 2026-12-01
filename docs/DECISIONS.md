@@ -161,3 +161,17 @@ page, a case study and mobile.
 **Consequences:** The tokens in `src/styles/tokens.css` are now final. Three type families
 need discipline: monospace is for metadata only. Photography quality matters a great deal,
 so photos are a launch dependency.
+
+## ADR-013: Official project sites are the source of truth
+
+**Date:** 2026-12-01 · **Status:** Accepted (Aaron's decision)
+
+**Context:** Projects such as Buena Vida Fest have their own official websites. Duplicating
+their details here would drift out of date and blur whose voice is speaking.
+
+**Decision:** Case studies on this site summarize Aaron's role and link to the official site
+(the `website` field). Project facts come from the official site. Partners and sponsors
+are named only after Aaron reviews them one by one; none are listed by default.
+
+**Consequences:** Case studies stay short and accurate. A full case study (outcomes,
+partners, approach) is added only once Aaron provides it.

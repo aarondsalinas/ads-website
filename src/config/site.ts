@@ -46,6 +46,10 @@ export const site: SiteConfig = {
   // The PDF itself lives at public/resume.pdf and is supplied by Aaron.
   resume: { label: 'Résumé', href: '/resume.pdf' },
   footerNav: [{ label: 'Contact', href: '/contact' }],
-  // TODO: add verified profile URLs (LinkedIn, Instagram, etc.).
-  social: [],
+  // Verified from the current site (docs/CONTENT_SOURCES.md).
+  social: [
+    { label: 'Instagram', href: 'https://instagram.com/anythingfoursalinas' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@Anythingfoursalinas' },
+    { label: 'Facebook', href: 'https://www.facebook.com/anythingfoursalinas/' },
+  ],
 };

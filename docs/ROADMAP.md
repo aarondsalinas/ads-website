@@ -30,6 +30,7 @@ Education, REACH and the full case study.
 - [ ] Photography with usage rights
 - [ ] Inquiry inbox chosen and verified in Cloudflare Email Routing
 - [ ] Domain, DNS and Cloudflare account ownership confirmed
+- [ ] 301 redirects from legacy link-page paths (`/anythingfoursalinas/*`) to the new routes
 - [ ] Final Lighthouse (≥ 95) and axe (0 violations) audits
 
 ## Later (post-1.0)

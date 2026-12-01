@@ -7,6 +7,20 @@ the public launch will be `1.0.0`.
 
 ## [Unreleased]
 
+### Added
+
+- Social profile links (Instagram, YouTube, Facebook) in the footer.
+- `website` field for case studies; ADR-013 (official project sites are the source of
+  truth; partners are reviewed one by one).
+
+### Changed
+
+- Credentials: festival title and SAHRC board seat (both since 2025), Volcán founding
+  member (2014), Texas Folklife Big Squeeze Champion (2014), teaching history and degree.
+  `period` is now optional, so unconfirmed dates are left out rather than guessed.
+- Buena Vida Fest entry trimmed to a sourced overview of Aaron's role that links to the
+  official festival site.
+
 ## [0.3.0] — 2026-12-01
 
 ### Added

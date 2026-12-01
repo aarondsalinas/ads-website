@@ -117,8 +117,8 @@ facts are written as `TODO:` in content and block launch (`npm run check:placeho
 ### Content
 
 - [ ] `resume.pdf`, the current résumé, saved to `public/resume.pdf`
-- [ ] Buena Vida Fest: years, attendance, partner and sponsor counts, budget scale (optional),
-      exact role, outcomes, press, photo credits and usage rights
+- [ ] Buena Vida Fest full case study (post-MVP): outcomes, curatorial approach, photos with
+      usage rights, and a one-by-one partner review (ADR-013)
 - [ ] Photography: professional portraits for consulting and performance, plus event photos
       with rights
 - [ ] Studio audio samples

@@ -70,13 +70,17 @@ Case studies are reusable across technology, business, arts, culture and communi
 4. Testimonials require attribution and explicit permission.
 5. Name only Aaron's own brands and projects unless he approves an outside name as site
    content (ADR-011).
+6. Project details come from the project's official site. Case studies summarize Aaron's
+   role and link out. Partners and sponsors are listed only after Aaron reviews each one
+   (ADR-013).
+7. Leave out a date rather than guess (`period` and `website` are optional).
 
 ## Content inventory
 
-| Entry              | Status             | Blocking inputs                                                            |
-| ------------------ | ------------------ | -------------------------------------------------------------------------- |
-| `buena-vida-fest`  | Draft skeleton     | Summary, years, narrative, outcomes and sources, press, photos and credits |
-| `reach`            | Not started        | Disclosure limits, client naming, scope, technologies, outcomes            |
-| `practices.yaml`   | Drafted            | Aaron's confirmation of the capability wording                             |
-| `credentials.yaml` | Drafted with TODOs | Years for the festival role, board seat and degree; exact award wording    |
-| `testimonials`     | None               | Real quotes with permission                                                |
+| Entry              | Status           | Blocking inputs                                                 |
+| ------------------ | ---------------- | --------------------------------------------------------------- |
+| `buena-vida-fest`  | Overview (draft) | Publish when the page is built; full case study later (ADR-013) |
+| `reach`            | Not started      | Disclosure limits, client naming, scope, technologies, outcomes |
+| `practices.yaml`   | Drafted          | Aaron's confirmation of the capability wording                  |
+| `credentials.yaml` | Drafted          | Optional: dates for teaching roles and degree                   |
+| `testimonials`     | None             | Real quotes with permission                                     |

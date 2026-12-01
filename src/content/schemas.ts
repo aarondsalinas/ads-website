@@ -44,6 +44,8 @@ export const caseStudySchema = (image: ImageHelper) =>
     role: z.array(z.string().min(1)).min(1),
     disciplines: z.array(z.enum(disciplines)).min(1),
     years: z.string().min(1),
+    /** Official project site; preferred source of truth for project details. */
+    website: z.url().optional(),
     status: z.enum(['draft', 'published']),
     featured: z.boolean().default(false),
     order: z.number().int().default(100),
@@ -85,7 +87,8 @@ export const credentialSchema = z.object({
   organization: z.string().optional(),
   /** Describes the field without naming an employer, e.g. "Enterprise data platforms". */
   context: z.string().optional(),
-  period: z.string().min(1),
+  /** Omit rather than guess when dates aren't confirmed. */
+  period: z.string().min(1).optional(),
   order: z.number().int(),
 });
 
