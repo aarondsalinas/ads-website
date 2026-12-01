@@ -1,0 +1,13 @@
+// Cloudflare Workers config. Nothing here is deployed until explicitly approved
+// (see CLAUDE.md → "Guardrails"). No bindings are configured yet.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "aarondanielsalinas",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "assets": {
+    // Serve dist/client/404.html with a 404 status for unknown routes.
+    "not_found_handling": "404-page",
+  },
+}

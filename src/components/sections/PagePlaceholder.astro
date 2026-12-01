@@ -1,0 +1,20 @@
+---
+/**
+ * Temporary Phase 1 scaffold for routes whose design and content are not yet
+ * approved. Remove each usage as the real page is built (Phases 4–5).
+ */
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  /** What this page will contain, shown so reviewers know its intent. */
+  intent: string;
+}
+const { eyebrow, heading, intent } = Astro.props;
+---
+
+<section class="mx-auto max-w-(--container-page) px-(--spacing-gutter) py-(--spacing-section)">
+  {eyebrow && <p class="font-mono text-sm tracking-wide text-ink-muted uppercase">{eyebrow}</p>}
+  <h1 class="mt-4 text-2xl">{heading}</h1>
+  <p class="mt-6 max-w-(--container-prose) text-ink-muted">{intent}</p>
+  <slot />
+</section>

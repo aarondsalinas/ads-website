@@ -1,0 +1,144 @@
+# Architecture Decision Records
+
+Lightweight ADRs. Each one records the context, the decision and the consequences. Superseded
+decisions stay in the log and are marked as such.
+
+---
+
+## ADR-001: Astro + TypeScript + static-first
+
+**Date:** 2026-12-01 · **Status:** Accepted
+
+**Context:** The site is content-heavy, SEO-critical and maintained by one technical author.
+Future needs include a few server endpoints, and eventually applications.
+
+**Decision:** Use Astro 7 with strict TypeScript, Markdown/MDX content collections and
+`output: 'static'`. Routes opt in to on-demand rendering individually.
+
+**Consequences:** Ships near-zero JavaScript and has strong Lighthouse headroom. Content is
+typed and validated at build time. Server features are added per route without changing
+framework. Rich interactivity requires islands, which means adding a UI framework when it's
+needed.
+
+## ADR-002: Cloudflare Workers static assets instead of Cloudflare Pages
+
+**Date:** 2026-12-01 · **Status:** Accepted
+
+**Context:** The initial proposal named Cloudflare Pages. Cloudflare now points new projects
+to Workers with static assets, and `@astrojs/cloudflare` targets Workers.
+
+**Decision:** Deploy to Workers static assets through `@astrojs/cloudflare`, configured in
+`wrangler.jsonc`.
+
+**Consequences:** Same CDN, free tier and Git-connected builds. It's a single platform for
+static assets and future endpoints and bindings (Email, R2, D1, Turnstile, rate limiting).
+Lock-in is limited to the contact endpoint's bindings.
+
+## ADR-003: Tailwind CSS v4 with CSS-first design tokens
+
+**Date:** 2026-12-01 · **Status:** Accepted
+
+**Context:** The brief calls for centralized tokens and a distinctive editorial design, and
+warns against generic template aesthetics.
+
+**Decision:** Use Tailwind v4 via the Vite plugin. All tokens are `@theme` variables in
+`src/styles/tokens.css`. Components use token-based utilities only, behind a small set of
+hand-designed primitives.
+
+**Consequences:** One source of truth that can later become a shared package for the
+Education app. The risk of utility-driven sameness is managed by design review and the
+primitives layer.
+
+## ADR-004: Education platform is a separate application
+
+**Date:** 2026-12-01 · **Status:** Accepted (confirmed by Aaron)
+
+**Context:** The education roadmap includes accounts, progress tracking, subscriptions, video
+and interactive diagrams. Those make up an application, not marketing pages.
+
+**Decision:** This site hosts `/education` as a teaser and waitlist only. The platform will be
+built separately, for example at `learn.aarondanielsalinas.com` or under its own brand, and
+will share design tokens.
+
+**Consequences:** The marketing site stays simple, static and fast. The Education app can pick
+its own stack (auth, database, video) without affecting this site.
+
+## ADR-005: Contact form via Worker endpoint, Turnstile and Email Routing
+
+**Date:** 2026-12-01 · **Status:** Proposed (implementation in Phase 6, pending approval of
+the Cloudflare configuration)
+
+**Decision:** `/api/contact` runs on demand. It verifies Turnstile, validates with Zod and
+sends through the Email Routing `send_email` binding. Resend's free tier is the fallback.
+There's no database.
+
+**Consequences:** $0, no form SaaS and full ownership. The form works without JavaScript. A
+CRM can be added later as another sink from the same endpoint.
+
+## ADR-006: No CMS for the MVP
+
+**Date:** 2026-12-01 · **Status:** Accepted
+
+**Decision:** Content stays as Markdown/MDX/YAML in git. A git-based CMS (Keystatic or Decap)
+will be added only if a non-developer editor needs access.
+
+**Consequences:** No database, cost or vendor. Every content change is reviewed and
+versioned.
+
+## ADR-007: English launch, i18n-ready routing
+
+**Date:** 2026-12-01 · **Status:** Accepted (confirmed by Aaron)
+
+**Decision:** Astro i18n is configured with `defaultLocale: 'en'` and an unprefixed default.
+Spanish will be added as `es` under `/es/…`.
+
+**Consequences:** Adding Spanish later won't move any English URLs. The cost now is minimal.
+
+## ADR-008: No indexing until launch approval
+
+**Date:** 2026-12-01 · **Status:** Accepted
+
+**Decision:** While `site.indexable` is `false`, every page gets `noindex, nofollow` and
+robots says `Disallow: /`. Flipping it is part of the launch approval.
+
+**Consequences:** Preview and staging deployments can't leak scaffold pages into search
+results.
+
+## ADR-009: Content integrity gate
+
+**Date:** 2026-12-01 · **Status:** Accepted
+
+**Decision:** Missing facts are written as `TODO:`. `npm run check:placeholders` fails while
+any `TODO:` remains in `src/content` or `src/config`, and it's a launch blocker.
+
+**Consequences:** It's impossible to accidentally ship placeholder or invented claims. It's
+added to the CI launch job in Phase 7.
+
+## ADR-010: No employer named on the site; résumé PDF for technical credentials
+
+**Date:** 2026-12-01 · **Status:** Accepted (Aaron's decision)
+
+**Context:** Aaron is employed full time while building a public consulting practice. Naming
+the employer on a commercial site raises policy questions and could imply endorsement.
+
+**Decision:** No current or past employer is named in site copy, metadata or JSON-LD.
+Technical experience is described by the work, such as data engineering, architecture and
+cloud. Detailed credentials are available in a résumé PDF served at `/resume.pdf` and linked
+from the footer (and from About and Consulting in Phase 4). The PDF gets an
+`X-Robots-Tag: noindex` header so it stays out of search results.
+
+**Consequences:** Aaron controls exactly what the résumé discloses and when it's updated.
+`check:placeholders` fails until `public/resume.pdf` exists.
+
+## ADR-011: Repository naming policy
+
+**Date:** 2026-12-01 · **Status:** Accepted (Aaron's decision)
+
+**Decision:** Code, docs, commit messages and ADRs name only Aaron's own brands and projects.
+External organizations and people, such as employers, clients, institutions and previously
+used services, are left out unless Aaron approves them as published website content. Tools in
+the technical stack can be named.
+
+**Consequences:** The repo can be public without disclosing affiliations that the website
+itself doesn't. Git history was consolidated into a single clean initial commit before the
+first push.

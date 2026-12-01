@@ -1,0 +1,5 @@
+# Cloudflare static asset headers. The adapter appends its own rules at build time.
+# Security headers (CSP, HSTS, etc.) are added in Phase 7.
+
+/resume.pdf
+  X-Robots-Tag: noindex

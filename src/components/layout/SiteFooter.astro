@@ -1,0 +1,24 @@
+---
+import { site } from '@/config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-auto border-t border-rule">
+  <div class="mx-auto flex max-w-(--container-page) flex-wrap justify-between gap-6 px-(--spacing-gutter) py-10 text-sm text-ink-muted">
+    <p>
+      © {year} {site.name}
+    </p>
+    <nav aria-label="Footer">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {[...site.footerNav, site.resume, ...site.social].map((item) => (
+          <li>
+            <a href={item.href} class="underline-offset-4 hover:underline">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</footer>
