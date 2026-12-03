@@ -1,0 +1,50 @@
+---
+/**
+ * A publication's logo at a normalized visual weight, or its name set in type
+ * when no official logo is on file. `tone="mono"` renders it monochrome until
+ * hover or focus on the surrounding link (a `group`).
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { logoBox } from '@/lib/press';
+
+interface Props {
+  name: string;
+  logo?: ImageMetadata | undefined;
+  /** Scales the normalized logo area (1 = carousel size). */
+  scale?: number;
+  tone?: 'mono' | 'color';
+}
+
+const { name, logo, scale = 1, tone = 'mono' } = Astro.props;
+const box = logo
+  ? logoBox(logo.width, logo.height, 4200 * scale * scale, 18 * scale, 56 * scale)
+  : undefined;
+const toneClass =
+  tone === 'mono'
+    ? // Grayscale plus darkening evens out pale and saturated marks on paper.
+      'opacity-80 grayscale brightness-60 transition-[filter,opacity] duration-(--duration-base) group-hover:opacity-100 group-hover:grayscale-0 group-hover:brightness-100 group-focus-visible:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:brightness-100'
+    : '';
+---
+
+{logo && box ? (
+  <Image
+    src={logo}
+    alt=""
+    width={box.width}
+    height={box.height}
+    densities={[1, 2]}
+    loading="lazy"
+    decoding="async"
+    class:list={['block max-w-none object-contain', toneClass]}
+  />
+) : (
+  <span
+    class:list={[
+      'block font-display whitespace-nowrap text-ink-muted transition-colors group-hover:text-ink group-focus-visible:text-ink',
+      scale < 1 ? 'text-base' : 'text-lg',
+    ]}
+  >
+    {name}
+  </span>
+)}

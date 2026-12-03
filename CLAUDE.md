@@ -89,7 +89,7 @@ port 4321.
 - TypeScript is strict (`noUncheckedIndexedAccess` on). Use `import type` for types. Import
   from `src` with the `@/` alias.
 - Components use PascalCase `.astro` names and are grouped by layer:
-  `components/{primitives,layout,sections,case-study,forms}`. Each declares a typed
+  `components/{primitives,layout,sections,press,case-study,forms}`. Each declares a typed
   `interface Props`.
 - Lib and utility modules use kebab-case `.ts` names in `src/lib/`. Pure functions get Vitest
   tests in `tests/unit/`.
@@ -112,3 +112,4 @@ port 4321.
 | `docs/CONTENT_MODEL.md`        | Collections, schemas, case-study framework             |
 | `docs/ROADMAP.md`              | Phases, gates, launch blockers                         |
 | `docs/DECISIONS.md`            | ADR log                                                |
+| `docs/PRESS.md`                | Press system, adding coverage and logos, research log  |

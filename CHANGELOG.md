@@ -7,6 +7,34 @@ the public launch will be `1.0.0`.
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-03
+
+### Added
+
+- Press & Media system (ADR-015, `docs/PRESS.md`).
+  - `publications` and `press` collections, with coverage types, disciplines,
+    associations and a verification state. Only verified records render.
+  - 26 verified articles from 20 publications, and 14 official publication logos stored
+    locally.
+- Homepage "As featured in" carousel.
+  - CSS-only infinite marquee, one logo per publication.
+  - Monochrome logos that take their brand colors on hover or focus.
+  - Pauses on hover and focus; static under reduced motion.
+- `/press` page.
+  - Featured coverage, interviews, a complete archive, institutional recognition, and
+    publications and awards.
+  - The archive filters by publication, year, discipline and coverage type, and sorts
+    newest or oldest first. The filters are progressive enhancement.
+- Person JSON-LD with `subjectOf` for coverage that names Aaron (Home and `/press`).
+- "Press" in the primary navigation. Unit and end-to-end tests for the press logic, the
+  carousel and the filters.
+
+### Changed
+
+- About shows the featured coverage and links to `/press`. This replaces the earlier
+  press list.
+- `PageLayout` passes a `head` slot through to `BaseLayout`.
+
 ## [0.4.0] — 2026-12-03
 
 ### Added

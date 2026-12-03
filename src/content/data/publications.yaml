@@ -1,0 +1,85 @@
+# One record per outlet (docs/PRESS.md). `logo` points to an official asset in
+# src/assets/press/; without one the name renders as text.
+- id: texas-monthly
+  name: Texas Monthly
+- id: express-news
+  name: San Antonio Express-News
+- id: ksat
+  name: KSAT 12
+  logo: ../../assets/press/ksat.svg
+  logoSource: https://t.gmg.io/header/ksat_front.svg
+- id: san-antonio-report
+  name: San Antonio Report
+  logo: ../../assets/press/san-antonio-report.png
+  logoSource: https://sanantonioreport.org/wp-content/uploads/2021/08/SAReport-PrimaryLogo-1.png
+- id: tpr
+  name: Texas Public Radio
+  logo: ../../assets/press/tpr.png
+  logoSource: https://npr-brightspot.s3.amazonaws.com/22/fa/47ffa18a48e4b46a5c355405ee24/tpr-web-header.png
+- id: voyage-san-antonio
+  name: Voyage San Antonio
+  logo: ../../assets/press/voyage-san-antonio.png
+  logoSource: https://voyagesanantonio.com/wp-content/uploads/2021/07/logofooter.png
+- id: sa-current
+  name: San Antonio Current
+- id: culturemap
+  name: CultureMap San Antonio
+  logo: ../../assets/press/culturemap.svg
+  logoSource: https://res.cloudinary.com/culturemap-com/image/upload/v1621134295/logos/culturemap/logo-sa.svg
+- id: community-impact
+  name: Community Impact
+  logo: ../../assets/press/community-impact.png
+  logoSource: https://communityimpact.com/img/logo.png
+- id: lnf-weekly
+  name: LNF Weekly
+  logo: ../../assets/press/lnf-weekly.png
+  logoSource: https://static.wixstatic.com/media/e22729_56b904d40a274e7888ab8ad49f19d959~mv2.png
+- id: artscene-sa
+  name: ArtScene SA
+  logo: ../../assets/press/artscene-sa.png
+  logoSource: https://www.artscenesa.com/wp-content/uploads/2022/09/cropped-ASLA_new_logo.png
+- id: accordion-usa
+  name: Accordion USA
+  logo: ../../assets/press/accordion-usa.png
+  logoSource: https://accordionusa.news/wp-content/themes/acc_theme/images/usa-logo.png
+- id: houston-press
+  name: Houston Press
+  logo: ../../assets/press/houston-press.png
+  logoSource: https://www.houstonpress.com/wp-content/uploads/2025/08/houston-press-logo.png
+- id: los-fresnos-news
+  name: Los Fresnos News
+  logo: ../../assets/press/los-fresnos-news.gif
+  logoSource: https://losfresnosnews.net/wp-content/uploads/2020/03/header-1.gif
+- id: pharr-from-heaven
+  name: Pharr From Heaven
+  carousel: false
+- id: texas-sounds-like
+  name: Texas Sounds Like
+  carousel: false
+- id: utsa-itc
+  name: UTSA Institute of Texan Cultures
+  logo: ../../assets/press/utsa-itc.svg
+  logoSource: https://texancultures.utsa.edu/themes/custom/itc_barrio/logo.svg
+  carousel: false
+- id: utsa-arts
+  name: UTSA Arts
+  logo: ../../assets/press/utsa-arts.svg
+  logoSource: https://arts.utsa.edu/wp-content/uploads/2025/05/utsa-arts-logo-colors.svg
+  carousel: false
+- id: ctx-live-theatre
+  name: CTX Live Theatre
+  carousel: false
+- id: sahrc
+  name: Social and Health Research Center
+  carousel: false
+- id: do512-family
+  name: Do512 Family
+  logo: ../../assets/press/do512-family.png
+  logoSource: https://dostuff-assets.s3.amazonaws.com/property_asset/33662/do512-logo-2.png
+  carousel: false
+- id: focus-on-san-antonio
+  name: Focus on San Antonio
+  carousel: false
+- id: bullock-museum
+  name: Bullock Texas State History Museum
+  carousel: false

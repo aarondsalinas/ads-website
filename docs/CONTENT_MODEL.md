@@ -9,14 +9,15 @@ for field definitions; this document explains intent.
 
 ## Collections
 
-| Collection     | Format | Path                                 | Purpose                                                 | Status                  |
-| -------------- | ------ | ------------------------------------ | ------------------------------------------------------- | ----------------------- |
-| `caseStudies`  | MDX    | `src/content/case-studies/*.mdx`     | Work portfolio (`/work/[slug]`)                         | Registered (1 draft)    |
-| `practices`    | YAML   | `src/content/data/practices.yaml`    | The three practices and their capabilities              | Registered              |
-| `credentials`  | YAML   | `src/content/data/credentials.yaml`  | Roles, board seat, award, education                     | Registered              |
-| `press`        | YAML   | `src/content/data/press.yaml`        | Press coverage: outlet, headline, date, link, subject   | Registered (6)          |
-| `testimonials` | YAML   | `src/content/data/testimonials.yaml` | Real, attributed quotes only                            | Schema only (see below) |
-| `pages`        | MD     | `src/content/pages/*.md`             | Page copy: heading, lede, pathways, CTA, long-form body | Registered (6)          |
+| Collection     | Format | Path                                 | Purpose                                                 | Status                     |
+| -------------- | ------ | ------------------------------------ | ------------------------------------------------------- | -------------------------- |
+| `caseStudies`  | MDX    | `src/content/case-studies/*.mdx`     | Work portfolio (`/work/[slug]`)                         | Registered (1 draft)       |
+| `practices`    | YAML   | `src/content/data/practices.yaml`    | The three practices and their capabilities              | Registered                 |
+| `credentials`  | YAML   | `src/content/data/credentials.yaml`  | Roles, board seat, award, education                     | Registered                 |
+| `press`        | YAML   | `src/content/data/press.yaml`        | Press & Media records with verification state           | Registered (31; 26 public) |
+| `publications` | YAML   | `src/content/data/publications.yaml` | One outlet per record, with its local logo              | Registered                 |
+| `testimonials` | YAML   | `src/content/data/testimonials.yaml` | Real, attributed quotes only                            | Schema only (see below)    |
+| `pages`        | MD     | `src/content/pages/*.md`             | Page copy: heading, lede, pathways, CTA, long-form body | Registered (6)             |
 
 `testimonials` is registered when its first real entry exists. An empty
 collection only produces build warnings. Site-wide identity, navigation and SEO defaults live
@@ -62,6 +63,11 @@ Case studies are reusable across technology, business, arts, culture and communi
 - **testimonials:** `id`, `quote`, `name`, `title` and `organization`, plus `permission`,
   which must be `true`. The schema rejects anything else.
 
+## Press
+
+The press and publications collections are documented in `docs/PRESS.md`: schema,
+classification rules, verification and logos.
+
 ## Integrity rules
 
 1. **Nothing is invented.** Any fact not supplied by Aaron is written as `TODO: <what's needed>`.
@@ -84,7 +90,7 @@ Case studies are reusable across technology, business, arts, culture and communi
 | ------------------ | -------------------- | ---------------------------------------------------------------------------------- |
 | `buena-vida-fest`  | Overview (published) | Full case study later (ADR-013)                                                    |
 | `pages/*`          | Drafted from press   | Aaron's review of the source notes; positioning, engagement types, studio services |
-| `press.yaml`       | 6 entries            | Confirm 3 articles that blocked automated reading                                  |
+| `press.yaml`       | 26 verified          | See docs/PRESS.md §7 for outstanding research                                      |
 | `reach`            | Not started          | Disclosure limits, client naming, scope, technologies, outcomes                    |
 | `practices.yaml`   | Drafted              | Aaron's confirmation of the capability wording                                     |
 | `credentials.yaml` | Drafted              | Optional: dates for teaching roles and degree                                      |

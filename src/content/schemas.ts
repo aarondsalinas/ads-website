@@ -102,17 +102,89 @@ export const testimonialSchema = z.object({
   permission: z.literal(true),
 });
 
-/** Press coverage. Outlets are approved site content (ADR-014). */
+/** Press & Media (docs/PRESS.md). Outlets are approved site content (ADR-014). */
+export const pressDisciplines = [
+  'music-performance',
+  'education',
+  'arts-culture',
+  'technology-engineering',
+  'nonprofit-leadership',
+  'event-production',
+  'community-impact',
+] as const;
+
+export const pressDisciplineLabels: Record<(typeof pressDisciplines)[number], string> = {
+  'music-performance': 'Music & Performance',
+  education: 'Education',
+  'arts-culture': 'Arts & Culture',
+  'technology-engineering': 'Technology & Engineering',
+  'nonprofit-leadership': 'Nonprofit Leadership',
+  'event-production': 'Event Production',
+  'community-impact': 'Community Impact',
+};
+
+export const coverageTypes = [
+  'press',
+  'interview',
+  'broadcast',
+  'project',
+  'institutional',
+  'publication-award',
+] as const;
+
+export const coverageTypeLabels: Record<(typeof coverageTypes)[number], string> = {
+  press: 'Press coverage',
+  interview: 'Interview',
+  broadcast: 'Television & radio',
+  project: 'Project coverage',
+  institutional: 'Institutional recognition',
+  'publication-award': 'Publications & awards',
+};
+
+/**
+ * How the piece relates to Aaron: `feature` is about him, `quoted` quotes him,
+ * `named` names him in passing, `project` covers one of his projects without
+ * naming him, `listing` is an event or organization listing.
+ */
+export const pressAssociations = ['feature', 'quoted', 'named', 'project', 'listing'] as const;
+
+/** One record per outlet; its logo is shared by every article from it. */
+export const publicationSchema = (image: ImageHelper) =>
+  z.object({
+    id: z.string().min(1),
+    name: z.string().min(1),
+    /** Local asset (src/assets/press). Omit to render the name as text. */
+    logo: image().optional(),
+    /** Where the logo file came from, for the record (docs/PRESS.md). */
+    logoSource: z.url().optional(),
+    /** False for blogs and institutions: the carousel is for independent journalism. */
+    carousel: z.boolean().default(true),
+  });
+
 export const pressSchema = z.object({
   id: z.string().min(1),
-  outlet: z.string().min(1),
-  headline: z.string().min(1),
-  /** Publication date (YAML parses `2025-05-07` as a date). */
-  date: z.coerce.date(),
+  /** `id` of an entry in publications.yaml. */
+  publication: z.string().min(1),
+  title: z.string().min(1),
   url: z.url(),
-  /** Who the article covers: Aaron himself, his band, or a project. */
-  subject: z.enum(['aaron', 'volcan', 'bvf']),
-  order: z.number().int(),
+  /** Fallback copy hosted elsewhere when the original is unavailable. */
+  archive: z.object({ url: z.url(), host: z.string().min(1) }).optional(),
+  /** Set only when confirmed (YAML parses `2025-05-07` as a date). */
+  date: z.coerce.date().optional(),
+  /** Factual, in our own words; never copied article text. */
+  description: z.string().min(1).max(200),
+  disciplines: z.array(z.enum(pressDisciplines)).min(1),
+  type: z.enum(coverageTypes),
+  association: z.enum(pressAssociations),
+  /** Owned project the piece covers, e.g. "Volcán". */
+  project: z.string().min(1).optional(),
+  featured: z.boolean().default(false),
+  /** Lower comes first among equals. */
+  priority: z.number().int().default(100),
+  /** Only `verified` records render publicly. */
+  verification: z.enum(['verified', 'pending', 'inaccessible']),
+  /** How it was verified: the live page, an archived copy, or Aaron's confirmation. */
+  verifiedBy: z.enum(['page', 'archive', 'aaron']).optional(),
 });
 
 const linkSchema = z.object({ label: z.string().min(1), href: z.string().min(1) });
@@ -137,4 +209,5 @@ export type CaseStudyData = z.infer<ReturnType<typeof caseStudySchema>>;
 export type Practice = z.infer<typeof practiceSchema>;
 export type Credential = z.infer<typeof credentialSchema>;
 export type Press = z.infer<typeof pressSchema>;
+export type Publication = z.infer<ReturnType<typeof publicationSchema>>;
 export type PageData = z.infer<typeof pageSchema>;

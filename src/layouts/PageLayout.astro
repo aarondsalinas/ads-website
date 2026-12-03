@@ -18,6 +18,7 @@ const { title, heading, description, eyebrow, lede, image, noindex } = Astro.pro
 ---
 
 <BaseLayout title={title} description={description} image={image} noindex={noindex}>
+  <slot name="head" slot="head" />
   <PageHeader eyebrow={eyebrow} title={heading ?? title} lede={lede} />
   <slot />
 </BaseLayout>

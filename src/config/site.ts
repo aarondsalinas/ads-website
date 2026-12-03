@@ -42,6 +42,7 @@ export const site: SiteConfig = {
     { label: 'Work', href: '/work' },
     { label: 'Studio', href: '/studio' },
     { label: 'Education', href: '/education' },
+    { label: 'Press', href: '/press' },
     { label: 'About', href: '/about' },
   ],
   cta: { label: 'Start a conversation', href: '/contact' },

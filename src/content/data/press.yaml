@@ -1,57 +1,420 @@
-# Press coverage (ADR-014). Headlines and dates are verified against each
-# article. Career facts drawn from these are listed in the source notes at the
-# top of each file in src/content/pages/.
-#
-# Pending Aaron's confirmation of headline and date (the sites block
-# automated reading), so they are not listed yet:
-#   - Texas Monthly: /arts-entertainment/young-accordionists-carry-on-conjunto-legacy/
-#   - Texas Highways: /travel-news/big-squeeze-accordion-contest-kicks-off-saturday-in-ennis/
-#   - San Antonio Express-News: Volcán feature
-# Dropped: a 2017 student-paper article that does not mention Aaron or Volcán.
-- id: voyage-sa-2025
-  outlet: Voyage San Antonio
-  headline: Conversations with Aaron Salinas
-  date: 2025-05-07
+# Press & Media records (docs/PRESS.md). Only `verification: verified` renders
+# publicly. Descriptions are factual and in our own words; never copy article text.
+- id: voyage-sa-2025-interview
+  publication: voyage-san-antonio
+  title: Conversations with Aaron Salinas
   url: https://voyagesanantonio.com/interview/conversations-with-aaron-salinas/
-  subject: aaron
-  order: 1
+  date: 2025-05-07
+  description: Interview on Aaron's work in conjunto education, cultural preservation, music and technology.
+  disciplines: [music-performance, education, arts-culture, technology-engineering]
+  type: interview
+  association: feature
+  featured: true
+  priority: 1
+  verification: verified
+  verifiedBy: page
 
-- id: sa-report-2023
-  outlet: San Antonio Report
-  headline: 'With rising stars like Grupo Frontera, norteño is having a moment. Could Tejano be next?'
-  date: 2023-03-05
+- id: sa-report-2023-tejano
+  publication: san-antonio-report
+  title: 'With rising stars like Grupo Frontera, norteño is having a moment. Could Tejano be next?'
   url: https://sanantonioreport.org/norteno-tejano-music-nationwide-success-tradition-vs-evolution/
-  subject: aaron
-  order: 2
+  date: 2023-03-05
+  description: Feature on the future of Tejano and conjunto music, drawing on Aaron's perspective as a teacher, performer and folklorist.
+  disciplines: [music-performance, education, arts-culture]
+  type: press
+  association: feature
+  featured: true
+  priority: 2
+  verification: verified
+  verifiedBy: page
 
-- id: ksat-2020
-  outlet: KSAT
-  headline: 'Day of the Dead altar offers healing for non-profit mourning recent death of accordionist, Lorenzo Martínez'
-  date: 2020-10-31
+- id: texas-monthly-young-accordionists
+  publication: texas-monthly
+  title: Texas’s Best Young Accordionists Carry on a Conjunto Legacy
+  url: https://www.texasmonthly.com/arts-entertainment/young-accordionists-carry-on-conjunto-legacy/
+  archive:
+    url: https://boxingandhistory.com/2021/05/22/texass-best-young-accordionists-carry-on-a-conjunto-legacy/
+    host: boxingandhistory.com
+  # Original date is May 2021 (month only, from reposts), so it is left unset.
+  description: Follows young Big Squeeze accordionists; notes Aaron's 2014 win and that he teaches one of them.
+  disciplines: [music-performance, education, arts-culture]
+  type: press
+  association: named
+  featured: true
+  priority: 3
+  # Verified through the archived copy; the original site blocks automated reading.
+  verification: verified
+  verifiedBy: archive
+
+- id: ksat-2020-dia-de-muertos
+  publication: ksat
+  title: 'Day of the Dead altar offers healing for non-profit mourning recent death of accordionist, Lorenzo Martínez'
   url: https://www.ksat.com/news/local/2020/10/31/day-of-the-dead-altar-offers-healing-for-non-profit-mourning-recent-death-of-accordionist-lorenzo-martinez/
-  subject: aaron
-  order: 3
+  date: 2020-10-31
+  description: Television news story on a Conjunto Heritage Taller altar honoring a longtime instructor, with Aaron interviewed as an instructor.
+  disciplines: [education, arts-culture, community-impact]
+  type: broadcast
+  association: quoted
+  priority: 4
+  verification: verified
+  verifiedBy: page
 
-- id: culturemap-2025
-  outlet: CultureMap San Antonio
-  headline: 8 San Antonio bands and solo artists taking their talents to SXSW
-  date: 2025-03-05
+- id: sa-report-2020-talleres
+  publication: san-antonio-report
+  title: Local Talleres Fight to Preserve Culture Amid Shutdown
+  url: https://sanantonioreport.org/local-talleres-fight-to-preserve-culture-amid-shutdown/
+  date: 2020-04-24
+  description: How two San Antonio cultural workshops adapted to the pandemic shutdown, quoting Aaron on moving conjunto classes online.
+  disciplines: [education, arts-culture, community-impact]
+  type: press
+  association: quoted
+  priority: 5
+  verification: verified
+  verifiedBy: page
+
+- id: sa-report-2024-volcan-10-years
+  publication: san-antonio-report
+  title: Volcán celebrates 10 years of cumbia with Stable Hall concert
+  url: https://sanantonioreport.org/volcan-indie-orquesta-latina-10-year-anniversary-stable-hall-concert/
+  date: 2024-09-24
+  description: Preview of Volcán's tenth-anniversary concert, naming Aaron among the band's founding members.
+  disciplines: [music-performance, arts-culture]
+  type: press
+  association: named
+  project: Volcán
+  priority: 6
+  verification: verified
+  verifiedBy: page
+
+- id: tpr-2017-volcan
+  publication: tpr
+  title: San Antonio Band Volcán Gives A Voice To Latin Culture
+  url: https://www.tpr.org/arts-culture/2017-07-20/san-antonio-band-volcan-gives-a-voice-to-latin-culture
+  date: 2017-07-20
+  description: Profile of Volcán, its horn-driven Latin sound and the heritage behind it.
+  disciplines: [music-performance, arts-culture]
+  type: project
+  association: project
+  project: Volcán
+  priority: 20
+  verification: verified
+  verifiedBy: page
+
+- id: sa-report-2016-mission-pachanga
+  publication: san-antonio-report
+  title: 'Mission Pachanga: A Musical Homage to World Heritage'
+  url: https://sanantonioreport.org/mission-pachanga-a-musical-homage-to-world-heritage/
+  date: 2016-08-13
+  description: Preview of a free World Heritage Festival concert at the San Antonio missions, with Volcán among the headliners.
+  disciplines: [music-performance, arts-culture]
+  type: project
+  association: project
+  project: Volcán
+  priority: 21
+  verification: verified
+  verifiedBy: page
+
+- id: culturemap-2025-sxsw
+  publication: culturemap
+  title: 8 San Antonio bands and solo artists taking their talents to SXSW
   url: https://sanantonio.culturemap.com/news/entertainment/satx-bands-at-sxsw-2025/
-  subject: volcan
-  order: 4
+  date: 2025-03-05
+  description: Roundup of San Antonio acts at SXSW 2025, including Volcán's official showcase.
+  disciplines: [music-performance]
+  type: project
+  association: project
+  project: Volcán
+  priority: 22
+  verification: verified
+  verifiedBy: page
 
-- id: community-impact-2022
-  outlet: Community Impact
-  headline: San Antonio musicians excited to be part of return of SXSW
-  date: 2022-03-09
+- id: community-impact-2022-sxsw
+  publication: community-impact
+  title: San Antonio musicians excited to be part of return of SXSW
   url: https://communityimpact.com/san-antonio/north-san-antonio/arts-entertainment/2022/03/09/san-antonio-musicians-excited-to-be-part-of-return-of-sxsw/
-  subject: volcan
-  order: 5
+  date: 2022-03-09
+  description: San Antonio acts preparing for the return of SXSW, including Volcán's first official showcase.
+  disciplines: [music-performance]
+  type: project
+  association: project
+  project: Volcán
+  priority: 23
+  verification: verified
+  verifiedBy: page
 
-- id: sa-current-2016
-  outlet: San Antonio Current
-  headline: SA’s Volcán Releases Its Sizzling Debut EP This Weekend
-  date: 2016-09-29
+- id: sa-current-2016-volcan-ep
+  publication: sa-current
+  title: SA’s Volcán Releases Its Sizzling Debut EP This Weekend
   url: https://www.sacurrent.com/music/sas-volcan-releases-its-sizzling-debut-ep-this-weekend-2553504/
-  subject: volcan
-  order: 6
+  date: 2016-09-29
+  description: Announcement of Volcán's debut EP, Ritmo, Cultura x Amor, and its release show.
+  disciplines: [music-performance]
+  type: project
+  association: project
+  project: Volcán
+  priority: 24
+  verification: verified
+  verifiedBy: page
+
+# Pending: expressnews.com blocks automated reading. Each needs Aaron's
+# confirmation of headline, date and his association.
+- id: express-news-buena-vida-fest
+  publication: express-news
+  title: Free new San Antonio festival combines good music, good health
+  url: https://www.expressnews.com/entertainment/article/buena-vida-music-festival-22507357.php
+  description: Coverage of the first Buena Vida Fest.
+  disciplines: [event-production, nonprofit-leadership, community-impact, music-performance]
+  type: press
+  association: named
+  project: Buena Vida Fest
+  verification: inaccessible
+
+- id: express-news-shakespeare-park
+  publication: express-news
+  title: San Pedro Playhouse brings back Shakespeare in the Park
+  url: https://www.expressnews.com/entertainment/article/shakespeare-park-san-antonio-19313739.php
+  description: Coverage of the return of Shakespeare in the Park.
+  disciplines: [arts-culture, music-performance]
+  type: press
+  association: named
+  verification: inaccessible
+
+- id: express-news-volcan-the-mix
+  publication: express-news
+  title: Volcán’s ‘eruption of sound’ to be on display at The Mix
+  url: https://www.expressnews.com/entertainment/entertainment_columnists/hector_saldana/article/Volc-n-s-eruption-of-sound-to-be-on-8356212.php
+  description: Column on Volcán ahead of a performance at The Mix.
+  disciplines: [music-performance]
+  type: press
+  association: project
+  project: Volcán
+  verification: inaccessible
+
+- id: lnf-weekly-2022-native-music
+  publication: lnf-weekly
+  title: Preserving the native music of San Antonio and South Texas
+  url: https://www.lnfweekly.info/stories/preserving-the-native-music-of-south-texas-220517
+  date: 2022-05-17
+  description: Profile of the Conjunto Heritage Taller, spotlighting Aaron as a former student turned teacher and next-generation leader.
+  disciplines: [education, arts-culture, music-performance, community-impact]
+  type: press
+  association: feature
+  featured: true
+  priority: 4
+  verification: verified
+  verifiedBy: page
+
+- id: artscene-sa-2025-guadalupe-academy
+  publication: artscene-sa
+  title: The Guadalupe Cultural Arts Center's Academy Welcomes Students of All Ages
+  url: https://www.artscenesa.com/the-guadalupe-cultural-arts-centers-academy-welcomes-students-of-all-ages/
+  date: 2025-01-09
+  description: Overview of the Guadalupe Cultural Arts Center's academy, listing Aaron as accordion instructor for teens and adults.
+  disciplines: [education, arts-culture]
+  type: press
+  association: named
+  priority: 7
+  verification: verified
+  verifiedBy: page
+
+- id: artscene-sa-2025-tejano-conjunto-festival
+  publication: artscene-sa
+  title: Guadalupe Cultural Arts Center Hosts 43rd Annual Tejano Conjunto Festival en San Antonio
+  url: https://www.artscenesa.com/guadalupe-cultural-arts-center-hosts-43rd-annual-tejano-conjunto-festival-en-san-antonio/
+  # Undated page; the festival ran May 15–18, 2025.
+  description: Preview of the 43rd Tejano Conjunto Festival, naming Aaron as a performer at a free festival event.
+  disciplines: [music-performance, arts-culture]
+  type: press
+  association: named
+  priority: 8
+  verification: verified
+  verifiedBy: page
+
+- id: houston-press-2014-concerts
+  publication: houston-press
+  title: 'The 10 Best Concerts in Houston This Weekend: Ume, Houston Beer Fest, Little Dragon, etc.'
+  url: https://www.houstonpress.com/music/the-10-best-concerts-in-houston-this-weekend-ume-houston-beer-fest-little-dragon-etc-6494990/
+  date: 2014-06-06
+  description: Weekend concert picks naming Aaron among the 2014 Big Squeeze winners performing at Miller Outdoor Theatre.
+  disciplines: [music-performance]
+  type: press
+  association: listing
+  project: Big Squeeze
+  priority: 30
+  verification: verified
+  verifiedBy: page
+
+- id: pharr-from-heaven-2014-champions
+  publication: pharr-from-heaven
+  title: Three New Champions
+  url: https://pharrfromheaven.blogspot.com/2014/05/three-new-champions.html
+  date: 2014-05-02
+  description: Blog recap of the 2014 Big Squeeze finals, describing Aaron's conjunto title and his path to the contest.
+  disciplines: [music-performance, arts-culture]
+  type: press
+  association: feature
+  project: Big Squeeze
+  priority: 31
+  verification: verified
+  verifiedBy: page
+
+- id: accordion-usa-2014-winners
+  publication: accordion-usa
+  title: Texas Folklife Announces 2014 Big Squeeze Contest Winners
+  url: https://accordionusa.news/texas-folklife-announces-2014-big-squeeze-contest-winners/
+  date: 2014-05-01
+  description: Republished announcement of the 2014 Big Squeeze winners, naming Aaron the conjunto grand prize winner.
+  disciplines: [music-performance, arts-culture]
+  type: publication-award
+  association: named
+  project: Big Squeeze
+  priority: 40
+  verification: verified
+  verifiedBy: page
+
+- id: accordion-usa-2015-finals
+  publication: accordion-usa
+  title: Texas Folklife Presents the 2015 Big Squeeze Accordion Contest Finals
+  url: https://accordionusa.news/texas-folklife-presents-the-2015-big-squeeze-accordion-contest-finals/
+  date: 2015-04-01
+  description: Republished announcement of the 2015 Big Squeeze finals, where Aaron returned to perform as the 2014 conjunto champion.
+  disciplines: [music-performance]
+  type: publication-award
+  association: named
+  project: Big Squeeze
+  priority: 41
+  verification: verified
+  verifiedBy: page
+
+- id: los-fresnos-news-2015-finalists
+  publication: los-fresnos-news
+  title: Texas Folklife Announces the 2015 Big Squeeze Accordion Contest Finalists
+  url: https://losfresnosnews.net/?p=3490
+  date: 2015-04-17
+  description: Republished announcement of the 2015 Big Squeeze finalists, noting Aaron would perform as the 2014 conjunto champion.
+  disciplines: [music-performance]
+  type: publication-award
+  association: named
+  project: Big Squeeze
+  priority: 42
+  verification: verified
+  verifiedBy: page
+
+- id: do512-family-2015-big-squeeze
+  publication: do512-family
+  title: The Big Squeeze at the Bullock
+  url: https://do512family.com/the-big-squeeze-at-the-bullock/
+  # Undated page; the event was April 25, 2015.
+  description: Event listing for the 2015 Big Squeeze finals, naming Aaron among the 2014 champions performing.
+  disciplines: [music-performance]
+  type: publication-award
+  association: listing
+  project: Big Squeeze
+  priority: 43
+  verification: verified
+  verifiedBy: page
+
+- id: utsa-itc-2026-strings-of-tradition
+  publication: utsa-itc
+  title: "Strings of Tradition: Exploring Conjunto's Fiddle"
+  url: https://texancultures.utsa.edu/blog/2026-08/strings-tradition-exploring-conjuntos-fiddle
+  date: 2026-08-24
+  description: Announcement of a panel on the fiddle in conjunto music, naming Aaron as a closing performer.
+  disciplines: [music-performance, arts-culture, education]
+  type: institutional
+  association: named
+  project: Strings of Tradition
+  priority: 50
+  verification: verified
+  verifiedBy: page
+
+- id: utsa-arts-2026-strings-of-tradition
+  publication: utsa-arts
+  title: "Strings of Tradition: Exploring Conjunto's Fiddle"
+  url: https://arts.utsa.edu/event/strings-of-tradition-exploring-conjuntos-fiddle/
+  description: Event listing for the September 2026 conjunto fiddle panel, naming Aaron as a performer.
+  disciplines: [music-performance, arts-culture]
+  type: institutional
+  association: listing
+  project: Strings of Tradition
+  priority: 51
+  verification: verified
+  verifiedBy: page
+
+- id: ctx-live-theatre-2024-midsummer-sueno
+  publication: ctx-live-theatre
+  title: Midsummer Sueño
+  url: https://ctxlivetheatre.com/productions/20240409-midsummer-sueno-by-san-pedro-playhouse/
+  # Undated listing; the production ran April 9–14, 2024.
+  description: Production listing for Midsummer Sueño, crediting Aaron as assistant music director and band leader.
+  disciplines: [music-performance, arts-culture]
+  type: institutional
+  association: listing
+  project: Midsummer Sueño
+  priority: 52
+  verification: verified
+  verifiedBy: page
+
+- id: sahrc-buena-vida-fest
+  publication: sahrc
+  title: Buena Vida Fest
+  url: https://buenavidafest.sahrc.org/
+  description: Official festival site, listing Aaron as Artistic Director and Festival Curator.
+  disciplines: [event-production, nonprofit-leadership, community-impact, music-performance]
+  type: institutional
+  association: named
+  project: Buena Vida Fest
+  priority: 53
+  verification: verified
+  verifiedBy: page
+
+- id: tpr-2026-buena-vida-fest-listing
+  publication: tpr
+  title: 'Buena Vida Fest: "The Concert to Stop Diabetes"'
+  url: https://www.tpr.org/community-calendar/event/buena-vida-fest-the-concert-to-stop-diabetes-07-10-2026-12-41-36
+  description: Community calendar listing for Buena Vida Fest at Rosedale Park on November 7, 2026.
+  disciplines: [event-production, community-impact]
+  type: project
+  association: listing
+  project: Buena Vida Fest
+  priority: 60
+  verification: verified
+  verifiedBy: page
+
+- id: focus-on-sa-2026-buena-vida-fest
+  publication: focus-on-san-antonio
+  title: Things to Do In and Around San Antonio (Nov. 5–15)
+  url: https://focusonsanantonio.com/things-to-do-in-and-around-san-antonio-nov-5-15/
+  description: Events roundup listing Buena Vida Fest on November 7 at Rosedale Park, with free admission.
+  disciplines: [event-production, community-impact]
+  type: project
+  association: listing
+  project: Buena Vida Fest
+  priority: 61
+  verification: verified
+  verifiedBy: page
+
+# Not public (see docs/PRESS.md for why).
+- id: texas-sounds-like-sa-music-showcase
+  publication: texas-sounds-like
+  title: 'Reviving the Rhythm: Inside the Return of the San Antonio Music Showcase'
+  url: https://burgundy-finch-rs68.squarespace.com/festivals/reviving-the-rhythm-inside-the-return-of-the-san-antonio-music-showcase
+  description: Recap of the revived San Antonio Music Showcase; Aaron appears in a photo caption performing with Volcán.
+  disciplines: [music-performance]
+  type: project
+  association: named
+  project: Volcán
+  # Staging domain only, no year on the page; needs the public URL.
+  verification: pending
+
+- id: bullock-2014-big-squeeze-finals
+  publication: bullock-museum
+  title: Big Squeeze Finals Slated for Saturday
+  url: https://www.thestoryoftexas.com/press/press-releases/big-squeeze-finals-bullock-museum-2014
+  description: Press release for the 2014 Big Squeeze finals, listing Aaron as a conjunto finalist.
+  disciplines: [music-performance]
+  type: publication-award
+  association: named
+  project: Big Squeeze
+  # Blocked; seen only in a search snippet.
+  verification: inaccessible

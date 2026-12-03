@@ -193,3 +193,33 @@ listed only after Aaron confirms their headline and date.
 
 **Consequences:** The MVP pages have real, checkable copy. Aaron reviews the source notes
 before launch. Band facts (Volcán) are stated as band facts, not as Aaron's.
+
+## ADR-015: Press & Media system
+
+**Date:** 2026-12-03 · **Status:** Accepted (Aaron's brief)
+
+**Context:** Aaron wants his third-party coverage shown as an "As featured in" logo
+carousel on Home and on a filterable `/press` page. The coverage mixes editorial journalism
+with event listings, institutional pages, press releases and band coverage. Some of it
+can't be verified automatically.
+
+**Decision:**
+
+- Two data collections: `publications` (one logo per outlet) and `press` (one record per
+  article), with a verification state on each record.
+- Only verified records render anywhere.
+- The carousel is CSS only and takes one article per outlet. It's limited to independent
+  editorial coverage that names Aaron.
+- The `/press` filters are a small progressive-enhancement script.
+- Logos are official files stored locally, with a text fallback.
+- Coverage that names Aaron is attached to the Person JSON-LD as `subjectOf`.
+
+Details are in `docs/PRESS.md`.
+
+**Consequences:**
+
+- New coverage is a YAML edit.
+- Listings and band coverage are labeled for what they are.
+- Unverified research stays in the repo without being published.
+- `/press` adds the site's second client script.
+- Logo trademarks are used only to identify the outlet, linking to its own article.

@@ -1,0 +1,209 @@
+---
+import Section from '@/components/primitives/Section.astro';
+import PressEntry from '@/components/press/PressEntry.astro';
+import {
+  coverageTypeLabels,
+  coverageTypes,
+  pressDisciplineLabels,
+  pressDisciplines,
+} from '@/content/schemas';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { getPage } from '@/lib/pages';
+import { getPublicPress, namesAaron } from '@/lib/press-data';
+import { personJsonLd, serializeJsonLd } from '@/lib/structured-data';
+
+const { data } = await getPage('press');
+const items = await getPublicPress();
+
+const featured = items.filter((i) => i.featured);
+const interviews = items.filter((i) => i.type === 'interview');
+const institutional = items.filter((i) => i.type === 'institutional');
+const awards = items.filter((i) => i.type === 'publication-award');
+
+const year = (i: (typeof items)[number]) => i.date?.getUTCFullYear();
+const options = {
+  publication: [...new Map(items.map((i) => [i.publication, i.publicationName]))].sort((a, b) =>
+    a[1].localeCompare(b[1]),
+  ),
+  year: [...new Set(items.map(year).filter((y): y is number => y !== undefined))].sort(
+    (a, b) => b - a,
+  ),
+  discipline: pressDisciplines.filter((d) => items.some((i) => i.disciplines.includes(d))),
+  type: coverageTypes.filter((t) => items.some((i) => i.type === t)),
+};
+
+const jsonLd = personJsonLd(
+  items.filter(namesAaron).map((i) => ({
+    title: i.title,
+    url: i.url,
+    date: i.date,
+    publisher: i.publicationName,
+  })),
+);
+const selectClass =
+  'mt-2 block min-h-11 w-full border border-ink-muted bg-paper px-3 text-base text-ink';
+---
+
+<PageLayout
+  title={data.title ?? data.heading}
+  heading={data.heading}
+  description={data.description}
+  eyebrow={data.eyebrow}
+  lede={data.lede}
+>
+  <script type="application/ld+json" slot="head" set:html={serializeJsonLd(jsonLd)} />
+  {featured.length > 0 && (
+    <Section index="01" label="Featured coverage">
+      {featured.map((item) => (
+        <PressEntry item={item} />
+      ))}
+    </Section>
+  )}
+
+  {interviews.length > 0 && (
+    <Section index="02" label="Interviews and profiles" field="adobe">
+      {interviews.map((item) => (
+        <PressEntry item={item} />
+      ))}
+    </Section>
+  )}
+
+  <Section index="03" label="Media archive" id="archive">
+    <form data-press-filters hidden class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <label class="eyebrow">
+        Publication
+        <select name="publication" class={selectClass}>
+          <option value="">All publications</option>
+          {options.publication.map(([id, name]) => (
+            <option value={id}>{name}</option>
+          ))}
+        </select>
+      </label>
+      <label class="eyebrow">
+        Year
+        <select name="year" class={selectClass}>
+          <option value="">All years</option>
+          {options.year.map((y) => (
+            <option value={y}>{y}</option>
+          ))}
+        </select>
+      </label>
+      <label class="eyebrow">
+        Discipline
+        <select name="discipline" class={selectClass}>
+          <option value="">All disciplines</option>
+          {options.discipline.map((d) => (
+            <option value={d}>{pressDisciplineLabels[d]}</option>
+          ))}
+        </select>
+      </label>
+      <label class="eyebrow">
+        Coverage type
+        <select name="type" class={selectClass}>
+          <option value="">All types</option>
+          {options.type.map((t) => (
+            <option value={t}>{coverageTypeLabels[t]}</option>
+          ))}
+        </select>
+      </label>
+      <label class="eyebrow">
+        Sort
+        <select name="sort" class={selectClass}>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+      </label>
+      <div class="flex items-center gap-6 sm:col-span-2 lg:col-span-5">
+        <p data-press-count class="text-sm text-ink-muted" role="status" aria-live="polite">
+          Showing all {items.length} items
+        </p>
+        <button type="reset" class="eyebrow min-h-11 text-ink underline">
+          Clear filters
+        </button>
+      </div>
+    </form>
+
+    <ol data-press-list class="mt-6">
+      {items.map((item, index) => (
+        <li
+          data-publication={item.publication}
+          data-year={year(item) ?? ''}
+          data-disciplines={item.disciplines.join(' ')}
+          data-type={item.type}
+          data-order={index}
+          data-dated={item.date ? 'true' : 'false'}
+        >
+          <PressEntry item={item} />
+        </li>
+      ))}
+    </ol>
+    <p data-press-empty hidden class="border-t border-rule py-8 text-ink-muted">
+      No coverage matches these filters.
+    </p>
+  </Section>
+
+  {institutional.length > 0 && (
+    <Section index="04" label="Institutional recognition">
+      {institutional.map((item) => (
+        <PressEntry item={item} />
+      ))}
+    </Section>
+  )}
+
+  {awards.length > 0 && (
+    <Section index="05" label="Publications and awards">
+      {awards.map((item) => (
+        <PressEntry item={item} />
+      ))}
+    </Section>
+  )}
+</PageLayout>
+
+<script>
+  // Progressive enhancement: without JavaScript the full archive shows and the
+  // filter form stays hidden.
+  const form = document.querySelector<HTMLFormElement>('[data-press-filters]');
+  const list = document.querySelector<HTMLOListElement>('[data-press-list]');
+  const count = document.querySelector<HTMLElement>('[data-press-count]');
+  const empty = document.querySelector<HTMLElement>('[data-press-empty]');
+
+  if (form && list && count && empty) {
+    const rows = [...list.querySelectorAll<HTMLLIElement>(':scope > li')];
+    const apply = () => {
+      const f = new FormData(form);
+      const want = (key: string) => String(f.get(key) ?? '');
+      let shown = 0;
+      for (const row of rows) {
+        const d = row.dataset;
+        const match =
+          (!want('publication') || d.publication === want('publication')) &&
+          (!want('year') || d.year === want('year')) &&
+          (!want('discipline') || (d.disciplines ?? '').split(' ').includes(want('discipline'))) &&
+          (!want('type') || d.type === want('type'));
+        row.hidden = !match;
+        if (match) shown++;
+      }
+      const sorted = [...rows].sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order));
+      if (want('sort') === 'oldest') {
+        // Undated records stay last in either direction.
+        const dated = sorted.filter((r) => r.dataset.dated === 'true').reverse();
+        sorted.splice(
+          0,
+          sorted.length,
+          ...dated,
+          ...sorted.filter((r) => r.dataset.dated !== 'true'),
+        );
+      }
+      list.append(...sorted);
+      count.textContent =
+        shown === rows.length
+          ? `Showing all ${rows.length} items`
+          : `Showing ${shown} of ${rows.length} items`;
+      empty.hidden = shown > 0;
+    };
+    form.addEventListener('change', apply);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('reset', () => requestAnimationFrame(apply));
+    form.hidden = false;
+  }
+</script>

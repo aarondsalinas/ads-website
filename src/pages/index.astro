@@ -7,14 +7,23 @@ import FeaturedWork from '@/components/sections/FeaturedWork.astro';
 import Hero from '@/components/sections/Hero.astro';
 import PathwayCards from '@/components/sections/PathwayCards.astro';
 import PracticeGrid from '@/components/sections/PracticeGrid.astro';
-import PressList from '@/components/sections/PressList.astro';
+import PressCarousel from '@/components/press/PressCarousel.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPage } from '@/lib/pages';
+import { getPublicPress, namesAaron } from '@/lib/press-data';
+import { personJsonLd, serializeJsonLd } from '@/lib/structured-data';
 
 const { data } = await getPage('home');
+const press = await getPublicPress();
+const jsonLd = personJsonLd(
+  press
+    .filter(namesAaron)
+    .map((i) => ({ title: i.title, url: i.url, date: i.date, publisher: i.publicationName })),
+);
 ---
 
 <BaseLayout description={data.description}>
+  <script type="application/ld+json" slot="head" set:html={serializeJsonLd(jsonLd)} />
   <Hero eyebrow={data.eyebrow} heading={data.heading} lede={data.lede} />
 
   <Section index="01" label="Practice">
@@ -32,15 +41,10 @@ const { data } = await getPage('home');
     <CredentialList />
   </Section>
 
-  <Section index="04" label="Featured in">
-    <PressList limit={4} />
-    <Button href="/about#press" variant="link" class="mt-10 inline-block">
-      All press
-    </Button>
-  </Section>
+  <PressCarousel items={press} />
 
   {data.pathways && (
-    <Section index="05" label="Studio and education">
+    <Section index="04" label="Studio and education">
       <PathwayCards pathways={data.pathways} />
     </Section>
   )}

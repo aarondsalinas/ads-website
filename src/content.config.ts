@@ -6,6 +6,7 @@ import {
   pageSchema,
   practiceSchema,
   pressSchema,
+  publicationSchema,
 } from '@/content/schemas';
 
 const caseStudies = defineCollection({
@@ -28,6 +29,11 @@ const press = defineCollection({
   schema: pressSchema,
 });
 
+const publications = defineCollection({
+  loader: file('src/content/data/publications.yaml'),
+  schema: ({ image }) => publicationSchema(image),
+});
+
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: pageSchema,
@@ -35,4 +41,4 @@ const pages = defineCollection({
 
 // `testimonials` (schema: testimonialSchema) is registered once the first real,
 // attributed quote with permission exists; an empty collection only adds noise.
-export const collections = { caseStudies, practices, credentials, press, pages };
+export const collections = { caseStudies, practices, credentials, press, publications, pages };

@@ -3,12 +3,14 @@ import Prose from '@/components/primitives/Prose.astro';
 import Section from '@/components/primitives/Section.astro';
 import CtaBand from '@/components/sections/CtaBand.astro';
 import CredentialList from '@/components/sections/CredentialList.astro';
-import PressList from '@/components/sections/PressList.astro';
+import PressEntry from '@/components/press/PressEntry.astro';
+import { getPublicPress } from '@/lib/press-data';
 import { site } from '@/config/site';
 import PageLayout from '@/layouts/PageLayout.astro';
 import { getPage } from '@/lib/pages';
 
 const { data, Content, hasBody } = await getPage('about');
+const featuredPress = (await getPublicPress()).filter((i) => i.featured);
 ---
 
 <PageLayout
@@ -37,7 +39,14 @@ const { data, Content, hasBody } = await getPage('about');
   </Section>
 
   <Section index="02" label="Featured in" id="press">
-    <PressList />
+    {featuredPress.map((item) => (
+      <PressEntry item={item} />
+    ))}
+    <p class="mt-10">
+      <a href="/press" class="text-accent underline hover:text-ink">
+        View all press &amp; media
+      </a>
+    </p>
   </Section>
   {data.cta && <CtaBand cta={data.cta} />}
 </PageLayout>

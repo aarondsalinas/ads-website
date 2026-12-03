@@ -91,21 +91,32 @@ describe('content helpers', () => {
 describe('pressSchema', () => {
   const valid = {
     id: 'p',
-    outlet: 'Outlet',
-    headline: 'Headline',
-    date: '2025-05-07',
+    publication: 'outlet',
+    title: 'Headline',
     url: 'https://example.com/a',
-    subject: 'aaron',
-    order: 1,
+    date: '2025-05-07',
+    description: 'What the piece covers.',
+    disciplines: ['education'],
+    type: 'interview',
+    association: 'feature',
+    verification: 'verified',
   };
 
-  it('coerces the date and accepts known subjects', () => {
+  it('coerces the date and applies defaults', () => {
     const parsed = pressSchema.parse(valid);
-    expect(parsed.date.getUTCFullYear()).toBe(2025);
+    expect(parsed.date?.getUTCFullYear()).toBe(2025);
+    expect(parsed.featured).toBe(false);
+    expect(parsed.priority).toBe(100);
   });
 
-  it('rejects unknown subjects and invalid URLs', () => {
-    expect(pressSchema.safeParse({ ...valid, subject: 'other' }).success).toBe(false);
+  it('allows an unconfirmed date to be omitted', () => {
+    expect(pressSchema.safeParse({ ...valid, date: undefined }).success).toBe(true);
+  });
+
+  it('rejects unknown types, disciplines, verification states and URLs', () => {
+    expect(pressSchema.safeParse({ ...valid, type: 'blog' }).success).toBe(false);
+    expect(pressSchema.safeParse({ ...valid, disciplines: ['sports'] }).success).toBe(false);
+    expect(pressSchema.safeParse({ ...valid, verification: 'maybe' }).success).toBe(false);
     expect(pressSchema.safeParse({ ...valid, url: 'not a url' }).success).toBe(false);
   });
 });

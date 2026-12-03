@@ -1,0 +1,72 @@
+---
+/** One press record: logo, outlet and date, linked title, description, categories. */
+import PublicationLogo from '@/components/press/PublicationLogo.astro';
+import { coverageTypeLabels, pressDisciplineLabels } from '@/content/schemas';
+import type { PressItem } from '@/lib/press-data';
+
+interface Props {
+  item: PressItem;
+  /** Heading level for the title within the page outline. */
+  level?: 3 | 4;
+}
+
+const { item, level = 3 } = Astro.props;
+const Title = `h${level}` as 'h3' | 'h4';
+const isoDate = item.date?.toISOString().slice(0, 10);
+const displayDate = item.date?.toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<article class="grid gap-4 border-t border-rule py-8 md:grid-cols-12 md:gap-8">
+  <div class="md:col-span-3">
+    <PublicationLogo name={item.publicationName} logo={item.logo} scale={0.75} tone="color" />
+  </div>
+  <div class="md:col-span-9">
+    <p class="eyebrow">
+      {item.publicationName}
+      {isoDate && (
+        <>
+          {' · '}
+          <time datetime={isoDate}>{displayDate}</time>
+        </>
+      )}
+    </p>
+    <Title class="mt-3 font-display text-xl">
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline-offset-4 hover:underline"
+      >
+        {item.title}
+        <span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </Title>
+    <p class="mt-3 max-w-(--container-prose) text-ink-muted">{item.description}</p>
+    {item.archive && (
+      <p class="mt-3 text-sm">
+        <a
+          href={item.archive.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent underline hover:text-ink"
+        >
+          Archived copy on {item.archive.host}
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <span class="text-ink-muted"> · originally published by {item.publicationName}</span>
+      </p>
+    )}
+    <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1" aria-label="Categories">
+      <li class="eyebrow text-accent">{coverageTypeLabels[item.type]}</li>
+      {item.project && <li class="eyebrow">{item.project}</li>}
+      {item.disciplines.map((d) => (
+        <li class="eyebrow">{pressDisciplineLabels[d]}</li>
+      ))}
+    </ul>
+  </div>
+</article>
