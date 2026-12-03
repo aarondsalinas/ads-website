@@ -1,6 +1,12 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
-import { caseStudySchema, credentialSchema, practiceSchema } from '@/content/schemas';
+import {
+  caseStudySchema,
+  credentialSchema,
+  pageSchema,
+  practiceSchema,
+  pressSchema,
+} from '@/content/schemas';
 
 const caseStudies = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/case-studies' }),
@@ -17,6 +23,16 @@ const credentials = defineCollection({
   schema: credentialSchema,
 });
 
+const press = defineCollection({
+  loader: file('src/content/data/press.yaml'),
+  schema: pressSchema,
+});
+
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: pageSchema,
+});
+
 // `testimonials` (schema: testimonialSchema) is registered once the first real,
 // attributed quote with permission exists; an empty collection only adds noise.
-export const collections = { caseStudies, practices, credentials };
+export const collections = { caseStudies, practices, credentials, press, pages };

@@ -1,0 +1,69 @@
+---
+/**
+ * Case study cards. Until the case-study template exists (Phase 5), a card
+ * links to the project's official site when it has one (ADR-013). `hero.image`
+ * is cast because the schema's image() helper is typed loosely.
+ */
+import type { ImageMetadata } from 'astro';
+import { getCollection } from 'astro:content';
+import Heading from '@/components/primitives/Heading.astro';
+import Picture from '@/components/primitives/Picture.astro';
+import { disciplineLabels } from '@/content/schemas';
+import { byOrder, isVisible } from '@/lib/content';
+
+interface Props {
+  /** Only entries marked `featured`. */
+  featuredOnly?: boolean;
+}
+
+const { featuredOnly = false } = Astro.props;
+const entries = byOrder(
+  await getCollection(
+    'caseStudies',
+    (entry) => isVisible(entry, import.meta.env.PROD) && (!featuredOnly || entry.data.featured),
+  ),
+);
+---
+
+{entries.length === 0 ? (
+  <p class="text-ink-muted">Case studies are on the way.</p>
+) : (
+  <ul class="grid gap-16">
+    {entries.map(({ data }) => (
+      <li>
+        <article class="grid gap-8 md:grid-cols-12 md:items-center">
+          <Picture
+            class="md:col-span-7"
+            image={data.hero?.image as ImageMetadata | undefined}
+            alt={data.hero?.alt}
+            ratio="3/2"
+            placeholder={`${data.title}, wide, 3:2`}
+            sizes="(min-width: 48rem) 55vw, 100vw"
+          />
+          <div class="md:col-span-5">
+            <p class="eyebrow">
+              {data.years} · {data.disciplines.map((d) => disciplineLabels[d]).join(' · ')}
+            </p>
+            <Heading level={3} size="2xl" class="mt-4">
+              {data.title}
+            </Heading>
+            <p class="mt-4">{data.summary}</p>
+            <dl class="mt-6 grid gap-1 text-sm">
+              <div class="flex gap-2">
+                <dt class="text-ink-muted">Role</dt>
+                <dd>{data.role.join(', ')}</dd>
+              </div>
+            </dl>
+            {data.website && (
+              <p class="mt-6">
+                <a href={data.website} class="text-accent underline hover:text-ink">
+                  Visit the {data.title} site
+                </a>
+              </p>
+            )}
+          </div>
+        </article>
+      </li>
+    ))}
+  </ul>
+)}

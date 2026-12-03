@@ -1,12 +1,31 @@
 ---
-import PagePlaceholder from '@/components/sections/PagePlaceholder.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import Prose from '@/components/primitives/Prose.astro';
+import Section from '@/components/primitives/Section.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import PracticeGrid from '@/components/sections/PracticeGrid.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { getPage } from '@/lib/pages';
+
+const { data, Content, hasBody } = await getPage('consulting');
 ---
 
-<BaseLayout title="Consulting">
-  <PagePlaceholder
-    eyebrow="Consulting"
-    heading="Consulting"
-    intent="The three practices (Technology & Data, Strategy & Programs, Culture & Experience), how engagements work, selected work and an inquiry path."
-  />
-</BaseLayout>
+<PageLayout
+  title={data.title ?? data.heading}
+  heading={data.heading}
+  description={data.description}
+  eyebrow={data.eyebrow}
+  lede={data.lede}
+>
+  <Section index="01" label="Practices">
+    <PracticeGrid detailed />
+  </Section>
+  {hasBody && (
+    <Section>
+      <Prose>
+        <Content />
+      </Prose>
+    </Section>
+  )}
+
+  {data.cta && <CtaBand cta={data.cta} />}
+</PageLayout>

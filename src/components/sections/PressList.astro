@@ -1,0 +1,33 @@
+---
+/** Press coverage, newest first, linking to the original articles. */
+import { getCollection } from 'astro:content';
+
+interface Props {
+  limit?: number;
+}
+
+const { limit } = Astro.props;
+const press = (await getCollection('press'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, limit);
+const subjects = { aaron: '', volcan: 'On Volcán', bvf: 'On Buena Vida Fest' } as const;
+---
+
+<ul class="border-b border-rule">
+  {press.map(({ data }) => (
+    <li class="grid gap-2 border-t border-rule py-5 md:grid-cols-12 md:gap-8">
+      <p class="eyebrow md:col-span-3 md:pt-1">
+        {data.outlet} ·{' '}
+        <time datetime={data.date.toISOString().slice(0, 10)}>{data.date.getUTCFullYear()}</time>
+      </p>
+      <p class="md:col-span-9">
+        <a href={data.url} class="font-display text-lg underline-offset-4 hover:underline">
+          {data.headline}
+        </a>
+        {subjects[data.subject] && (
+          <span class="eyebrow ml-3 whitespace-nowrap">{subjects[data.subject]}</span>
+        )}
+      </p>
+    </li>
+  ))}
+</ul>

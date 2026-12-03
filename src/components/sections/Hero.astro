@@ -1,0 +1,33 @@
+---
+/** Home opening: positioning statement as the page h1, lede, actions and portrait frame. */
+import Button from '@/components/primitives/Button.astro';
+import Container from '@/components/primitives/Container.astro';
+import Eyebrow from '@/components/primitives/Eyebrow.astro';
+import Heading from '@/components/primitives/Heading.astro';
+import Picture from '@/components/primitives/Picture.astro';
+
+interface Props {
+  eyebrow?: string | undefined;
+  heading: string;
+  lede?: string | undefined;
+}
+
+const { eyebrow, heading, lede } = Astro.props;
+---
+
+<Container class="grid gap-12 pt-(--spacing-section) pb-(--spacing-section) md:grid-cols-12 md:items-end">
+  <div class="md:col-span-8">
+    {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+    <Heading level={1} size="display" class="mt-6 max-w-[16ch]">
+      {heading}
+    </Heading>
+    {lede && <p class="mt-8 max-w-(--container-prose) text-lg">{lede}</p>}
+    <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <Button href="/consulting">Consulting</Button>
+      <Button href="/about" variant="link">
+        About Aaron
+      </Button>
+    </div>
+  </div>
+  <Picture class="md:col-span-4" ratio="4/5" placeholder="Portrait, natural light, 4:5" priority />
+</Container>

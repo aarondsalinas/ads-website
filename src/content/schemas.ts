@@ -102,6 +102,39 @@ export const testimonialSchema = z.object({
   permission: z.literal(true),
 });
 
+/** Press coverage. Outlets are approved site content (ADR-014). */
+export const pressSchema = z.object({
+  id: z.string().min(1),
+  outlet: z.string().min(1),
+  headline: z.string().min(1),
+  /** Publication date (YAML parses `2025-05-07` as a date). */
+  date: z.coerce.date(),
+  url: z.url(),
+  /** Who the article covers: Aaron himself, his band, or a project. */
+  subject: z.enum(['aaron', 'volcan', 'bvf']),
+  order: z.number().int(),
+});
+
+const linkSchema = z.object({ label: z.string().min(1), href: z.string().min(1) });
+
+/** Short-form page copy; the Markdown body holds long-form text. */
+export const pageSchema = z.object({
+  /** `<title>` text; the home page omits it to use the site name alone. */
+  title: z.string().min(1).optional(),
+  description: z.string().min(1).max(200),
+  eyebrow: z.string().min(1).optional(),
+  heading: z.string().min(1),
+  lede: z.string().min(1).optional(),
+  pathways: z
+    .array(z.object({ title: z.string().min(1), summary: z.string().min(1), link: linkSchema }))
+    .optional(),
+  cta: z
+    .object({ heading: z.string().min(1), body: z.string().min(1).optional(), link: linkSchema })
+    .optional(),
+});
+
 export type CaseStudyData = z.infer<ReturnType<typeof caseStudySchema>>;
 export type Practice = z.infer<typeof practiceSchema>;
 export type Credential = z.infer<typeof credentialSchema>;
+export type Press = z.infer<typeof pressSchema>;
+export type PageData = z.infer<typeof pageSchema>;

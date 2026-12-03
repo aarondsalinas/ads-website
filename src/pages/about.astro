@@ -1,12 +1,43 @@
 ---
-import PagePlaceholder from '@/components/sections/PagePlaceholder.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import Prose from '@/components/primitives/Prose.astro';
+import Section from '@/components/primitives/Section.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import CredentialList from '@/components/sections/CredentialList.astro';
+import PressList from '@/components/sections/PressList.astro';
+import { site } from '@/config/site';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { getPage } from '@/lib/pages';
+
+const { data, Content, hasBody } = await getPage('about');
 ---
 
-<BaseLayout title="About">
-  <PagePlaceholder
-    eyebrow="About"
-    heading="About"
-    intent="Long-form biography, career timeline, credentials and press-kit headshots."
-  />
-</BaseLayout>
+<PageLayout
+  title={data.title ?? data.heading}
+  heading={data.heading}
+  description={data.description}
+  eyebrow={data.eyebrow}
+  lede={data.lede}
+>
+  {hasBody && (
+    <Section>
+      <Prose>
+        <Content />
+      </Prose>
+    </Section>
+  )}
+  <Section index="01" label="Experience">
+    <CredentialList />
+    <p class="mt-10">
+      Technical background and history are in the{' '}
+      <a href={site.resume.href} class="text-accent underline hover:text-ink">
+        résumé (PDF)
+      </a>
+      .
+    </p>
+  </Section>
+
+  <Section index="02" label="Featured in" id="press">
+    <PressList />
+  </Section>
+  {data.cta && <CtaBand cta={data.cta} />}
+</PageLayout>

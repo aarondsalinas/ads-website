@@ -175,3 +175,21 @@ are named only after Aaron reviews them one by one; none are listed by default.
 
 **Consequences:** Case studies stay short and accurate. A full case study (outcomes,
 partners, approach) is added only once Aaron provides it.
+
+## ADR-014: Press coverage as site content; copy sourced from published articles
+
+**Date:** 2026-12-03 · **Status:** Accepted (Aaron's decision)
+
+**Context:** The previous link-in-bio site had little text (its bio and project tabs are
+images) but linked to a set of press articles. Aaron approved listing that coverage and
+drafting site copy from it.
+
+**Decision:** A `press` collection lists articles with outlet, headline, date and link. The
+outlets are approved site content (ADR-011). Draft copy in `src/content/pages/` uses only
+career facts from these articles and from Aaron, and each page file opens with a comment
+naming the source of every fact. Personal and family details, and names of people other
+than Aaron, stay out unless he approves them. Articles that blocked automated reading are
+listed only after Aaron confirms their headline and date.
+
+**Consequences:** The MVP pages have real, checkable copy. Aaron reviews the source notes
+before launch. Band facts (Volcán) are stated as band facts, not as Aaron's.

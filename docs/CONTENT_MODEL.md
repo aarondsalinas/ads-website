@@ -13,11 +13,12 @@ for field definitions; this document explains intent.
 | -------------- | ------ | ------------------------------------ | ------------------------------------------------------- | ----------------------- |
 | `caseStudies`  | MDX    | `src/content/case-studies/*.mdx`     | Work portfolio (`/work/[slug]`)                         | Registered (1 draft)    |
 | `practices`    | YAML   | `src/content/data/practices.yaml`    | The three practices and their capabilities              | Registered              |
-| `credentials`  | YAML   | `src/content/data/credentials.yaml`  | Roles, board seat, award, education                     | Registered (with TODOs) |
+| `credentials`  | YAML   | `src/content/data/credentials.yaml`  | Roles, board seat, award, education                     | Registered              |
+| `press`        | YAML   | `src/content/data/press.yaml`        | Press coverage: outlet, headline, date, link, subject   | Registered (6)          |
 | `testimonials` | YAML   | `src/content/data/testimonials.yaml` | Real, attributed quotes only                            | Schema only (see below) |
-| `pages`        | MD     | `src/content/pages/*.md`             | Long-form copy for About, Consulting, Studio, Education | Phase 4                 |
+| `pages`        | MD     | `src/content/pages/*.md`             | Page copy: heading, lede, pathways, CTA, long-form body | Registered (6)          |
 
-`testimonials` and `pages` are registered when their first real entries exist. An empty
+`testimonials` is registered when its first real entry exists. An empty
 collection only produces build warnings. Site-wide identity, navigation and SEO defaults live
 in `src/config/site.ts` and aren't a collection.
 
@@ -74,13 +75,17 @@ Case studies are reusable across technology, business, arts, culture and communi
    role and link out. Partners and sponsors are listed only after Aaron reviews each one
    (ADR-013).
 7. Leave out a date rather than guess (`period` and `website` are optional).
+8. Every file in `src/content/pages/` opens with a comment naming the source of each fact
+   (ADR-014). Band facts are stated as the band's, not Aaron's.
 
 ## Content inventory
 
-| Entry              | Status           | Blocking inputs                                                 |
-| ------------------ | ---------------- | --------------------------------------------------------------- |
-| `buena-vida-fest`  | Overview (draft) | Publish when the page is built; full case study later (ADR-013) |
-| `reach`            | Not started      | Disclosure limits, client naming, scope, technologies, outcomes |
-| `practices.yaml`   | Drafted          | Aaron's confirmation of the capability wording                  |
-| `credentials.yaml` | Drafted          | Optional: dates for teaching roles and degree                   |
-| `testimonials`     | None             | Real quotes with permission                                     |
+| Entry              | Status               | Blocking inputs                                                                    |
+| ------------------ | -------------------- | ---------------------------------------------------------------------------------- |
+| `buena-vida-fest`  | Overview (published) | Full case study later (ADR-013)                                                    |
+| `pages/*`          | Drafted from press   | Aaron's review of the source notes; positioning, engagement types, studio services |
+| `press.yaml`       | 6 entries            | Confirm 3 articles that blocked automated reading                                  |
+| `reach`            | Not started          | Disclosure limits, client naming, scope, technologies, outcomes                    |
+| `practices.yaml`   | Drafted              | Aaron's confirmation of the capability wording                                     |
+| `credentials.yaml` | Drafted              | Optional: dates for teaching roles and degree                                      |
+| `testimonials`     | None                 | Real quotes with permission                                                        |

@@ -25,15 +25,17 @@ export interface SiteConfig {
   resume: NavItem;
   footerNav: NavItem[];
   social: NavItem[];
+  /** Public inquiry address, shown on /contact until the Phase 6 form exists. Unset hides it. */
+  email?: string;
 }
 
 export const site: SiteConfig = {
   name: 'Aaron Daniel Salinas',
   url: 'https://aarondanielsalinas.com',
   locale: 'en-US',
-  // TODO: replace with the approved positioning statement (Phase 4).
+  // TODO: confirm once Aaron picks the positioning statement (see src/content/pages/home.md).
   description:
-    'Strategy, technology and culture: consulting, studio and education from Aaron Daniel Salinas.',
+    'Aaron Daniel Salinas helps organizations plan and build initiatives where technology, programs and culture meet.',
   indexable: false,
   nav: [
     { label: 'Consulting', href: '/consulting' },
@@ -46,10 +48,12 @@ export const site: SiteConfig = {
   // The PDF itself lives at public/resume.pdf and is supplied by Aaron.
   resume: { label: 'Résumé', href: '/resume.pdf' },
   footerNav: [{ label: 'Contact', href: '/contact' }],
-  // Verified from the current site (docs/CONTENT_SOURCES.md).
+  // Verified from the current site.
   social: [
     { label: 'Instagram', href: 'https://instagram.com/anythingfoursalinas' },
     { label: 'YouTube', href: 'https://www.youtube.com/@Anythingfoursalinas' },
     { label: 'Facebook', href: 'https://www.facebook.com/anythingfoursalinas/' },
   ],
+  // TODO: Aaron to supply the public inquiry email address.
+  email: undefined,
 };

@@ -7,6 +7,30 @@ the public launch will be `1.0.0`.
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-03
+
+### Added
+
+- MVP pages with real copy: Home, About, Consulting, Work, Studio, Education and Contact.
+  Copy lives in a new `pages` collection (`src/content/pages/*.md`), drafted from Aaron's
+  published press coverage with a source note for every fact (ADR-014).
+- `press` collection: six articles shown as "Featured in" on Home and About.
+- Section components: `Hero`, `PracticeGrid`, `FeaturedWork`, `CredentialList`,
+  `PressList`, `PathwayCards` and `CtaBand`.
+- Optional `email` in the site config for the Contact page.
+
+### Changed
+
+- Buena Vida Fest overview is published and featured on Home and Work, linking to the
+  official festival site.
+- Placeholder photo frames have a border so they stay visible on the adobe field.
+- End-to-end tests serve the build on port 4322, so a running dev server can't be mistaken
+  for it.
+
+### Removed
+
+- `PagePlaceholder` scaffold.
+
 ### Added
 
 - Social profile links (Instagram, YouTube, Facebook) in the footer.

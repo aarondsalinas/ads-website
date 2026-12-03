@@ -1,0 +1,57 @@
+# Press coverage (ADR-014). Headlines and dates are verified against each
+# article. Career facts drawn from these are listed in the source notes at the
+# top of each file in src/content/pages/.
+#
+# Pending Aaron's confirmation of headline and date (the sites block
+# automated reading), so they are not listed yet:
+#   - Texas Monthly: /arts-entertainment/young-accordionists-carry-on-conjunto-legacy/
+#   - Texas Highways: /travel-news/big-squeeze-accordion-contest-kicks-off-saturday-in-ennis/
+#   - San Antonio Express-News: Volcán feature
+# Dropped: a 2017 student-paper article that does not mention Aaron or Volcán.
+- id: voyage-sa-2025
+  outlet: Voyage San Antonio
+  headline: Conversations with Aaron Salinas
+  date: 2025-05-07
+  url: https://voyagesanantonio.com/interview/conversations-with-aaron-salinas/
+  subject: aaron
+  order: 1
+
+- id: sa-report-2023
+  outlet: San Antonio Report
+  headline: 'With rising stars like Grupo Frontera, norteño is having a moment. Could Tejano be next?'
+  date: 2023-03-05
+  url: https://sanantonioreport.org/norteno-tejano-music-nationwide-success-tradition-vs-evolution/
+  subject: aaron
+  order: 2
+
+- id: ksat-2020
+  outlet: KSAT
+  headline: 'Day of the Dead altar offers healing for non-profit mourning recent death of accordionist, Lorenzo Martínez'
+  date: 2020-10-31
+  url: https://www.ksat.com/news/local/2020/10/31/day-of-the-dead-altar-offers-healing-for-non-profit-mourning-recent-death-of-accordionist-lorenzo-martinez/
+  subject: aaron
+  order: 3
+
+- id: culturemap-2025
+  outlet: CultureMap San Antonio
+  headline: 8 San Antonio bands and solo artists taking their talents to SXSW
+  date: 2025-03-05
+  url: https://sanantonio.culturemap.com/news/entertainment/satx-bands-at-sxsw-2025/
+  subject: volcan
+  order: 4
+
+- id: community-impact-2022
+  outlet: Community Impact
+  headline: San Antonio musicians excited to be part of return of SXSW
+  date: 2022-03-09
+  url: https://communityimpact.com/san-antonio/north-san-antonio/arts-entertainment/2022/03/09/san-antonio-musicians-excited-to-be-part-of-return-of-sxsw/
+  subject: volcan
+  order: 5
+
+- id: sa-current-2016
+  outlet: San Antonio Current
+  headline: SA’s Volcán Releases Its Sizzling Debut EP This Weekend
+  date: 2016-09-29
+  url: https://www.sacurrent.com/music/sas-volcan-releases-its-sizzling-debut-ep-this-weekend-2553504/
+  subject: volcan
+  order: 6

@@ -1,12 +1,30 @@
 ---
-import PagePlaceholder from '@/components/sections/PagePlaceholder.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import Prose from '@/components/primitives/Prose.astro';
+import Section from '@/components/primitives/Section.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import CredentialList from '@/components/sections/CredentialList.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { getPage } from '@/lib/pages';
+
+const { data, Content, hasBody } = await getPage('education');
 ---
 
-<BaseLayout title="Education">
-  <PagePlaceholder
-    eyebrow="Education"
-    heading="Education"
-    intent="The accordion education initiative: mission, planned curriculum, teaching history and a waitlist. The full learning platform will be a separate application."
-  />
-</BaseLayout>
+<PageLayout
+  title={data.title ?? data.heading}
+  heading={data.heading}
+  description={data.description}
+  eyebrow={data.eyebrow}
+  lede={data.lede}
+>
+  {hasBody && (
+    <Section>
+      <Prose>
+        <Content />
+      </Prose>
+    </Section>
+  )}
+  <Section index="01" label="Teaching">
+    <CredentialList kinds={['teaching']} />
+  </Section>
+  {data.cta && <CtaBand cta={data.cta} />}
+</PageLayout>

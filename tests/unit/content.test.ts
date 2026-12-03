@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import {
   caseStudySchema,
   credentialSchema,
+  pageSchema,
   practiceSchema,
+  pressSchema,
   testimonialSchema,
 } from '@/content/schemas';
 import { byOrder, isVisible } from '@/lib/content';
@@ -83,5 +85,40 @@ describe('content helpers', () => {
   it('hides drafts only in production', () => {
     expect(entries.filter((e) => isVisible(e, true)).map((e) => e.id)).toEqual(['b']);
     expect(entries.filter((e) => isVisible(e, false))).toHaveLength(2);
+  });
+});
+
+describe('pressSchema', () => {
+  const valid = {
+    id: 'p',
+    outlet: 'Outlet',
+    headline: 'Headline',
+    date: '2025-05-07',
+    url: 'https://example.com/a',
+    subject: 'aaron',
+    order: 1,
+  };
+
+  it('coerces the date and accepts known subjects', () => {
+    const parsed = pressSchema.parse(valid);
+    expect(parsed.date.getUTCFullYear()).toBe(2025);
+  });
+
+  it('rejects unknown subjects and invalid URLs', () => {
+    expect(pressSchema.safeParse({ ...valid, subject: 'other' }).success).toBe(false);
+    expect(pressSchema.safeParse({ ...valid, url: 'not a url' }).success).toBe(false);
+  });
+});
+
+describe('pageSchema', () => {
+  it('requires a heading and a description', () => {
+    expect(pageSchema.safeParse({ description: 'D' }).success).toBe(false);
+    expect(pageSchema.safeParse({ heading: 'H', description: 'D' }).success).toBe(true);
+  });
+
+  it('caps the description at 200 characters', () => {
+    expect(pageSchema.safeParse({ heading: 'H', description: 'x'.repeat(201) }).success).toBe(
+      false,
+    );
   });
 });

@@ -1,12 +1,16 @@
 ---
-import PagePlaceholder from '@/components/sections/PagePlaceholder.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/primitives/Section.astro';
+import FeaturedWork from '@/components/sections/FeaturedWork.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
 ---
 
-<BaseLayout title="Work">
-  <PagePlaceholder
-    eyebrow="Selected work"
-    heading="Work"
-    intent="Index of case studies across technology, strategy, culture and community. Buena Vida Fest and REACH are the first two."
-  />
-</BaseLayout>
+<PageLayout
+  title="Work"
+  eyebrow="Selected work"
+  description="Selected work by Aaron Daniel Salinas across technology, strategy, culture and community."
+  lede="Initiatives across technology, strategy, culture and community. More case studies are being written."
+>
+  <Section index="01" label="Case studies">
+    <FeaturedWork />
+  </Section>
+</PageLayout>

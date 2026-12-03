@@ -1,25 +1,49 @@
 ---
-import PagePlaceholder from '@/components/sections/PagePlaceholder.astro';
+import Button from '@/components/primitives/Button.astro';
+import Section from '@/components/primitives/Section.astro';
+import CredentialList from '@/components/sections/CredentialList.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import FeaturedWork from '@/components/sections/FeaturedWork.astro';
+import Hero from '@/components/sections/Hero.astro';
+import PathwayCards from '@/components/sections/PathwayCards.astro';
+import PracticeGrid from '@/components/sections/PracticeGrid.astro';
+import PressList from '@/components/sections/PressList.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { site } from '@/config/site';
+import { getPage } from '@/lib/pages';
+
+const { data } = await getPage('home');
 ---
 
-<BaseLayout>
-  <PagePlaceholder
-    eyebrow="Strategy · Technology · Culture · Creativity · Education"
-    heading={site.name}
-    intent="Homepage: positioning statement, practice areas, selected work, the Buena Vida Fest feature, credentials, Studio and Education pathways, and contact."
-  >
-    <nav aria-label="Site sections" class="mt-12">
-      <ul class="grid gap-3 sm:grid-cols-2">
-        {site.nav.map((item) => (
-          <li>
-            <a href={item.href} class="underline underline-offset-4">
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </PagePlaceholder>
+<BaseLayout description={data.description}>
+  <Hero eyebrow={data.eyebrow} heading={data.heading} lede={data.lede} />
+
+  <Section index="01" label="Practice">
+    <PracticeGrid />
+    <Button href="/consulting" variant="link" class="mt-10 inline-block">
+      How I work with organizations
+    </Button>
+  </Section>
+
+  <Section index="02" label="Selected work" field="adobe">
+    <FeaturedWork featuredOnly />
+  </Section>
+
+  <Section index="03" label="Experience">
+    <CredentialList />
+  </Section>
+
+  <Section index="04" label="Featured in">
+    <PressList limit={4} />
+    <Button href="/about#press" variant="link" class="mt-10 inline-block">
+      All press
+    </Button>
+  </Section>
+
+  {data.pathways && (
+    <Section index="05" label="Studio and education">
+      <PathwayCards pathways={data.pathways} />
+    </Section>
+  )}
+
+  {data.cta && <CtaBand cta={data.cta} />}
 </BaseLayout>

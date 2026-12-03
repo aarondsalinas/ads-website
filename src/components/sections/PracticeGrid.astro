@@ -1,0 +1,35 @@
+---
+/** The three consulting practices with their capabilities. */
+import { getCollection } from 'astro:content';
+import Heading from '@/components/primitives/Heading.astro';
+import { byOrder } from '@/lib/content';
+
+interface Props {
+  /** Show each practice's capability list. */
+  detailed?: boolean;
+}
+
+const { detailed = false } = Astro.props;
+const practices = byOrder(await getCollection('practices'));
+---
+
+<ol class="grid gap-10 md:grid-cols-3 md:gap-8">
+  {practices.map((practice, i) => (
+    <li class="border-t border-rule pt-6">
+      <p class="eyebrow" aria-hidden="true">
+        {String(i + 1).padStart(2, '0')}
+      </p>
+      <Heading level={3} size="xl" class="mt-3">
+        {practice.data.title}
+      </Heading>
+      <p class="mt-4 text-ink-muted">{practice.data.summary}</p>
+      {detailed && (
+        <ul class="mt-6 space-y-2 border-l border-rule pl-4">
+          {practice.data.capabilities.map((capability) => (
+            <li>{capability}</li>
+          ))}
+        </ul>
+      )}
+    </li>
+  ))}
+</ol>

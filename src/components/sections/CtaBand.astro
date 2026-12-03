@@ -1,0 +1,29 @@
+---
+/** Closing call to action on the agave field. */
+import Button from '@/components/primitives/Button.astro';
+import Heading from '@/components/primitives/Heading.astro';
+import Section from '@/components/primitives/Section.astro';
+import type { PageData } from '@/content/schemas';
+
+interface Props {
+  cta: NonNullable<PageData['cta']>;
+}
+
+const { cta } = Astro.props;
+---
+
+<Section field="agave">
+  <div class="grid gap-8 md:grid-cols-12 md:items-end">
+    <div class="md:col-span-8">
+      <Heading level={2} size="2xl">
+        {cta.heading}
+      </Heading>
+      {cta.body && <p class="mt-4 max-w-(--container-prose) text-lg">{cta.body}</p>}
+    </div>
+    <div class="md:col-span-4 md:justify-self-end">
+      <Button href={cta.link.href} variant="inverse">
+        {cta.link.label}
+      </Button>
+    </div>
+  </div>
+</Section>

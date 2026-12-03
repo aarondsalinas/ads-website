@@ -1,12 +1,30 @@
 ---
-import PagePlaceholder from '@/components/sections/PagePlaceholder.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import Prose from '@/components/primitives/Prose.astro';
+import Section from '@/components/primitives/Section.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import CredentialList from '@/components/sections/CredentialList.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { getPage } from '@/lib/pages';
+
+const { data, Content, hasBody } = await getPage('studio');
 ---
 
-<BaseLayout title="Studio">
-  <PagePlaceholder
-    eyebrow="Studio"
-    heading="Studio"
-    intent="Remote session musicianship, accordion and bajo sexto recording, arrangement and production, with audio samples and a session inquiry."
-  />
-</BaseLayout>
+<PageLayout
+  title={data.title ?? data.heading}
+  heading={data.heading}
+  description={data.description}
+  eyebrow={data.eyebrow}
+  lede={data.lede}
+>
+  {hasBody && (
+    <Section>
+      <Prose>
+        <Content />
+      </Prose>
+    </Section>
+  )}
+  <Section index="01" label="Performance credits">
+    <CredentialList kinds={['award', 'performance']} />
+  </Section>
+  {data.cta && <CtaBand cta={data.cta} />}
+</PageLayout>
